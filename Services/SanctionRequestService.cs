@@ -1,0 +1,385 @@
+﻿using AutoMapper;
+using MesureDisciplinaire.Data;
+using MesureDisciplinaire.Entities;
+using MesureDisciplinaire.Interfaces;
+using MesureDisciplinaire.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace MesureDisciplinaire.Services
+{
+    public class SanctionRequestService : ISanctionRequestService
+    {
+        private readonly DataDbContext _context;
+        private readonly IMapper _mapper;
+
+        public SanctionRequestService(DataDbContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<SanctionRequest>> GetSanctions()
+        {
+            return await _context.SanctionRequests
+                .Include(s => s.Employee)
+                .Include(s => s.Requester)
+                .Include(s => s.Fault)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<SanctionRequest>> GetSanctionsByBU(string bu)
+        {
+            return await _context.SanctionRequests
+                .Include(s => s.Employee)
+                .Include(s => s.Requester)
+                .Include(s => s.Fault)
+                .Where(s => s.Employee.Business_Unit == bu)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<Fault>> GetFaults()
+        {
+            return await _context.Faults
+                .Where(f => f.IsValidated == true)
+                .ToListAsync();
+        }
+
+        public async Task<SanctionRequest> GetSanctionRequest(int id)
+        {
+            return await _context.SanctionRequests
+                    .Include(s => s.Employee)
+                    .Include(s => s.LastValidator)
+                    .Include(s => s.Requester)
+                    .Include(s => s.Fault)
+                    .Include(s => s.Statuses)
+                        .ThenInclude(status => status.Validator)
+                    .FirstOrDefaultAsync(s => s.Id == id);
+        }
+
+        public async Task UpdateSanctionRequest(int id, SanctionRequest sanctionRequest)
+        {
+            _context.Entry(sanctionRequest).State = EntityState.Modified;
+            await _context.SaveChangesAsync();
+        }
+    
+        public async Task<int> AddSanctionRequest(SanctionRequestModel sanctionRequestModel, string attachments)
+        {
+            SanctionRequest sanctionRequest = _mapper.Map<SanctionRequest>(sanctionRequestModel);
+
+            if (sanctionRequestModel.FaultId == null)
+            {
+                await _context.Faults.AddAsync(sanctionRequest.Fault);
+                await _context.SaveChangesAsync();
+
+            }
+            else
+            {
+                sanctionRequest.Fault = null;
+            }
+            sanctionRequest.Attachments = attachments;
+            string supNum = (await getSupervisorsNumber(sanctionRequest.RequesterId)).ToString();
+            sanctionRequest.ValidationLevel = "0/" + supNum;
+            sanctionRequest.LastValidatorId = sanctionRequest.RequesterId;
+            await _context.SanctionRequests.AddAsync(sanctionRequest);
+            return await _context.SaveChangesAsync();
+        }
+
+
+        public async Task<object> DeleteSanctionRequest(int id)
+        {
+            var sanctionRequest = await _context.SanctionRequests.FindAsync(id);
+            if (sanctionRequest != null)
+            {
+                _context.SanctionRequests.Remove(sanctionRequest);
+                await _context.SaveChangesAsync();
+                return new { message = "Sanction request deleted successfully" };
+
+            }
+            throw new InvalidOperationException("Sanction request with the specified id does not exist");
+
+        }
+
+        // get all supervisors that need to verify: 
+        
+        public async Task<int> getSupervisorsNumber(string requesterId)
+        {
+            int supNum = 0;
+            User user = await _context.Users
+                                      .Include(u => u.Supervisor)
+                                      .SingleOrDefaultAsync(u => u.Id == requesterId);
+            User supervisor = user?.Supervisor;
+
+            while (supervisor != null)
+            {
+                if (supervisor.Role == "superadmin" || supervisor.Role == "admin")
+                    break; 
+
+                supNum++;
+
+                if (supervisor.SupervisorId != null)
+                {
+                    supervisor = await _context.Users
+                                               .Include(u => u.Supervisor)
+                                               .FirstOrDefaultAsync(u => u.Id == supervisor.SupervisorId);
+                }
+                else
+                {
+                    supervisor = null;
+                }
+            }
+            return supNum;
+        }
+        public async Task SetLevel(SanctionRequestModel sanctionRequestModel)
+        {
+            SanctionRequest sanctionRequest = _mapper.Map<SanctionRequest>(sanctionRequestModel);
+
+            int supNum = await getSupervisorsNumber(sanctionRequest.RequesterId);
+
+            int valNum = await _context.RequestStatuses.CountAsync(rs => rs.SanctionId == sanctionRequest.Id);
+            Console.WriteLine("=============> Progress  = " + valNum + "/" + supNum);
+            await SetSanctionRequestLevel(sanctionRequest.Id, valNum + "/" + supNum);
+
+        }
+
+        // to set the progress level of a request, and if we upgrade
+        public async Task SetSanctionRequestLevel(int? sanctionRequestId, string level)
+        {
+            var sanction = await _context.SanctionRequests.FirstOrDefaultAsync(s => s.Id == sanctionRequestId);
+            if (sanction != null)
+            {
+                sanction.ValidationLevel = level;
+                sanction.LastValidatorId = sanction.LastValidator?.SupervisorId;
+                _context.Update(sanction);
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        public async Task<IEnumerable<RequestStatuses>> GetRequestStatuses(int id)
+        {
+            return await _context.RequestStatuses.Where(rs => rs.SanctionId == id).ToListAsync();
+        }
+
+        public async Task<int> AddRequestStatuses(RequestStatuses requestStatus)
+        {
+            RequestStatuses rs = await _context.RequestStatuses.FirstOrDefaultAsync(rs => rs.ValidatorId == requestStatus.ValidatorId && rs.SanctionId == requestStatus.SanctionId);
+
+            if (rs != null)
+                return 0;
+
+            // upgrade lastvalidator and progress using SetSanctionRequestLevel
+            // first we need to extract the level from level whic is a string
+            if (requestStatus.ValidatorId != null)
+            {
+                await UpgradeSanctionRequest(requestStatus.SanctionId);
+                await _context.RequestStatuses.AddAsync(requestStatus);
+
+            }
+            return await _context.SaveChangesAsync();
+        }
+
+        public async Task<int> UpgradeSanctionRequest(int santionRequestId)
+        {
+            SanctionRequest sq = await _context.SanctionRequests.FirstOrDefaultAsync(sq => sq.Id == santionRequestId);
+            string[] parts = sq.ValidationLevel.Split('/');
+            int level = int.Parse(parts[0]);
+            await SetSanctionRequestLevel(santionRequestId, ++level + "/" + await getSupervisorsNumber(sq.RequesterId));
+            return 1;
+        }
+
+
+        // users requests 
+        public async Task<IEnumerable<SanctionRequest>> GetUserRequests(string userId)
+        {
+            return await _context.SanctionRequests
+                    .Include(s => s.Employee)
+                    .Include(s => s.Requester)
+                    .Include(s => s.Fault)
+                    .Where(s => s.Requester.Id == userId)
+                    .ToListAsync();
+        }
+
+        // all requests that a user will recieve
+        public async Task<IEnumerable<SanctionRequest>> GetRecievedRequests(string userId)
+        {
+            //return await _context.SanctionRequests
+            //    .Include (s => s.Statuses )
+            //    .Include( s => s.Employee )
+            //    .Include(s => s.Requester)
+            //    .Include( s => s.Fault)
+            //    .Where( s => s.RequesterId!=userId & (s.LastValidatorId == userId 
+            //        || s.LastValidator.SupervisorId == userId 
+            //        || s.Statuses.Any( st => st.ValidatorId == userId ))
+            //        )
+            //        .ToListAsync();
+
+            // a better way to get status of recieved request, si that the user can see if he accepted, refused or none yet respond a request 
+            var requests = await _context.SanctionRequests
+               .Include(s => s.Statuses)
+               .Include(s => s.Employee)
+               .Include(s => s.Requester)
+               .Include(s => s.Fault)
+               .Include(s => s.LastValidator )
+               .Where(s => s.RequesterId != userId
+                   && (s.LastValidatorId == userId
+                   || s.LastValidator.SupervisorId == userId
+                   || s.Statuses.Any(st => st.ValidatorId == userId)))
+               .ToListAsync();
+
+            foreach (var request in requests)
+            {
+                request.Statuses = request.Statuses.Where(st => st.ValidatorId == userId).ToList();
+            }
+
+            return requests;
+        }
+
+        public async Task<IEnumerable<SanctionRequest>> PendingRequests()
+        {
+            return await _context.SanctionRequests
+                                .Include(r => r.Statuses)
+                                .Where(r => r.validate == null)
+                                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<SanctionRequest>> GetPreparedRequests()
+        {
+            return await _context.SanctionRequests
+                                .Include(s => s.Statuses)
+                                .Include(s => s.Employee)
+                                .Include(s => s.Requester)
+                                .Include(s => s.Fault)
+                                .Where(s => s.LastValidator.SupervisorId == null || s.LastValidatorId == s.RequesterId)
+                                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<SanctionRequest>> GetPreparedRequestsByBU( string bu )
+        {
+            return await _context.SanctionRequests
+                                .Include(s => s.Statuses)
+                                .Include(s => s.Employee)
+                                .Include(s => s.Requester)
+                                .Include(s => s.Fault)
+                                .Where(s => s.LastValidator.SupervisorId == null && (s.Employee.Business_Unit == bu || s.Employee.Business_Unit == ""))
+                                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<Decision>> GetCurrentSanctions(string userId)
+        {
+            var lastAvertissementDecision = await _context.Decisions
+            .Where(d => d.EmployeeNewStatus == "avertissement" && d.Sanction.EmployeeId == userId)
+            .OrderByDescending(d => d.Decision_Date)
+            .FirstOrDefaultAsync();
+
+            if (lastAvertissementDecision == null)
+            {
+                return null;
+            }
+
+            var oneYearAgo = DateTime.Now.AddYears(-1);
+
+            if (lastAvertissementDecision.Decision_Date < oneYearAgo)
+            {
+                return null;
+            }
+
+            return await _context.Decisions
+                .Where(d => d.Decision_Date >= lastAvertissementDecision.Decision_Date && d.Sanction.EmployeeId == userId)
+                .OrderBy(d => d.Decision_Date)
+                .Include(d => d.Sanction).
+                    ThenInclude(s => s.Fault)
+                .ToListAsync();
+        }
+
+        public async Task<Decision> AddDecision(Decision decision)
+        { 
+            await _context.Decisions.AddAsync(decision);
+            await _context.SaveChangesAsync();
+            return decision;
+        }
+
+
+        // here we need to finally validate or refuse a request by the HR or SuperAdmin ( property : Validate  
+        public async Task<string> CloseRequest(int sanctionId, bool isValidate )
+        {
+            var sanction = await _context.SanctionRequests
+                .Include(sr => sr.Employee)
+                .FirstOrDefaultAsync(sr => sr.Id == sanctionId && sr.validate == null ); // to make sure the request has been never validated or refused before
+            if (sanction != null)
+            {
+                sanction.validate = isValidate;
+                await _context.SaveChangesAsync(); 
+                return sanction.Employee.Email;
+            }
+            return null; 
+        }
+
+        /* Meeting Section : */
+        public async Task<Meeting> AddMeeting(Meeting  meeting)
+        {
+            await _context.Meetings.AddAsync(meeting);
+            await _context.SaveChangesAsync();
+            return meeting;
+        }
+        public async Task<string> GetEmailForMeeting(int sanctionId)
+        {
+            var sr = await _context.SanctionRequests
+                .Include( s => s.Employee)
+                .FirstOrDefaultAsync( s => s.Id == sanctionId);
+            return sr.Employee.Email; 
+        }
+
+        public async Task<List<object>> GetMeetings()
+        {
+            var meetings = await _context.Meetings
+                .Include(m => m.Sanction)
+                    .ThenInclude(s => s.Employee)
+                .Include(m => m.Sanction)
+                    .ThenInclude(s => s.Fault)
+                .ToListAsync();
+
+            var result = meetings.Select(m => (object)new
+            {
+                m.Id,
+                m.Meeting_Date,
+                Sanction = m.Sanction == null ? null : new
+                {
+                    m.Sanction.Id,
+                    EmployeeName = m.Sanction.Employee == null ? null : m.Sanction.Employee.First_Name + " " + m.Sanction.Employee.Last_Name,
+                    FaultTitle = m.Sanction.Fault == null ? null : m.Sanction.Fault.Title
+                },
+                // Include other properties as needed
+            }).ToList();
+
+            return result;
+        }
+        public async Task<List<object>> GetMeetingsByBU(string bu)
+        {
+            var meetings = await _context.Meetings
+                .Include(m => m.Sanction)
+                    .ThenInclude(s => s.Employee)
+                .Include(m => m.Sanction)
+                    .ThenInclude(s => s.Fault)
+                .Where( m => m.Sanction.Employee.Business_Unit == bu || m.Sanction.Employee.Business_Unit == null )
+                .ToListAsync();
+
+            var result = meetings.Select(m => (object)new
+            {
+                m.Id,
+                m.Meeting_Date,
+                Sanction = m.Sanction == null ? null : new
+                {
+                    m.Sanction.Id,
+                    EmployeeName = m.Sanction.Employee == null ? null : m.Sanction.Employee.First_Name + " " + m.Sanction.Employee.Last_Name,
+                    FaultTitle = m.Sanction.Fault == null ? null : m.Sanction.Fault.Title
+                },
+                // Include other properties as needed
+            }).ToList();
+
+            return result;
+        }
+
+
+        
+    }
+}

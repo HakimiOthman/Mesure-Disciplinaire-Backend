@@ -1,0 +1,3009 @@
+{
+  "Version": 1,
+  "Hash": "I2fN++TI0PMqJ60y5daSN3/FLFXf9degtjt5FP7LU+Q=",
+  "Source": "MesureDisciplinaire",
+  "BasePath": "_content/MesureDisciplinaire",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "MesureDisciplinaire\\wwwroot",
+      "Source": "MesureDisciplinaire",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\1t5uoxju.dnc.mp4",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Attachments/1t5uoxju.dnc#[.{fingerprint}]?.mp4",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "g2n1n3og4u",
+      "Integrity": "CA44ozSFDDdXFTenbnL88x4Ie6p2eBrfipExii/Zy9U=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Attachments\\1t5uoxju.dnc.mp4"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\brd0xkua.hxt.m3u",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Attachments/brd0xkua.hxt#[.{fingerprint}]?.m3u",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "z9cycumpmv",
+      "Integrity": "p9acpv4il5Ns0DfDsKMQiLU1UMyrMS41WUJHfRXR6og=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Attachments\\brd0xkua.hxt.m3u"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\cjjrrzn4.if3.png",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Attachments/cjjrrzn4.if3#[.{fingerprint}]?.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "mvga3sp01r",
+      "Integrity": "Dim8f5Vq4kjZFDR9Ui1mIsiP09qJdWVj6kXKfAXw1gU=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Attachments\\cjjrrzn4.if3.png"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\exmhe5u1.zeq.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Attachments/exmhe5u1.zeq#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "9j1yi6jpko",
+      "Integrity": "RdZrBgg9puM2HQy2h/jTs32NSFPu/sHpefpV4BZ3SPk=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Attachments\\exmhe5u1.zeq.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\j1othm5i.hrp.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Attachments/j1othm5i.hrp#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "5g5jkzaian",
+      "Integrity": "qz0AtixIpNOf5iIlT/Y0OjyYGiT80vyN4HpkCj+eC6k=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Attachments\\j1othm5i.hrp.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\jgirxftf.jsc.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Attachments/jgirxftf.jsc#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "9j1yi6jpko",
+      "Integrity": "RdZrBgg9puM2HQy2h/jTs32NSFPu/sHpefpV4BZ3SPk=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Attachments\\jgirxftf.jsc.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE12345-ep-13-7-2024.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Meetings/TE12345-ep-13-7-2024#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "7pvw62f3t7",
+      "Integrity": "hdnzlR6XJj2g9EcO3UkmaAbRR/yUbaC/ErCvhGYsx5k=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Meetings\\TE12345-ep-13-7-2024.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE384058-ep-13-7-2024.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Meetings/TE384058-ep-13-7-2024#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "qs0flj38pi",
+      "Integrity": "Nr3w78Xye1mrgblgcbcaWIzelcGKqeQyDCBxNSpMQpI=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Meetings\\TE384058-ep-13-7-2024.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE384058-ep-7-7-2024.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Meetings/TE384058-ep-7-7-2024#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "oiyitfxj2q",
+      "Integrity": "QCgOYmADPgkWR473pHbo1cIUUz8Qc7qdne3BvalWWGI=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Meetings\\TE384058-ep-7-7-2024.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE384058-ep-8-7-2024.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Meetings/TE384058-ep-8-7-2024#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "o8fi38by98",
+      "Integrity": "WK9dY7qRYF/X3htGBt7gltOGCFHKVMVA4Cbhh92YbdI=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Meetings\\TE384058-ep-8-7-2024.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\thumb-1920-1173464.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Meetings/thumb-1920-1173464#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "bydgehfzse",
+      "Integrity": "owzwIdFdooJhd0n1p9Ph82XeIEvGo2YetlrapEvSHh8=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Meetings\\thumb-1920-1173464.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\2nkhy1tn.cey.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Profiles/2nkhy1tn.cey#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "1kh5e8xrqn",
+      "Integrity": "IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Profiles\\2nkhy1tn.cey.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\5x0xpb0g.w0q.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Profiles/5x0xpb0g.w0q#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "s7xymulhs0",
+      "Integrity": "WIW5lO24w/TXu3dsRKkTlbusOeaib7jYUsEoActOVcg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Profiles\\5x0xpb0g.w0q.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\fulkgfj4.hrm.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Profiles/fulkgfj4.hrm#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "1kh5e8xrqn",
+      "Integrity": "IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Profiles\\fulkgfj4.hrm.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\idaa42in.jex.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Profiles/idaa42in.jex#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "hy50vqqazj",
+      "Integrity": "KWUkuHNztgkaS3UQYXdtjuL0K6W/boxkAkPyX1guOLE=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Profiles\\idaa42in.jex.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\jrg3rsfb.fnv.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Profiles/jrg3rsfb.fnv#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "1kh5e8xrqn",
+      "Integrity": "IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Profiles\\jrg3rsfb.fnv.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\mw1ovimr.rij.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Profiles/mw1ovimr.rij#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "p0e48rvnpm",
+      "Integrity": "B9xke429PoLqVdcdQ4xGJQ+YGqrAe/79AfySLzN59LQ=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Profiles\\mw1ovimr.rij.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\n4qao50i.55q.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Profiles/n4qao50i.55q#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "4t8kque7ce",
+      "Integrity": "mJsy5ERDucIMF7nfZ1EI4734mK68V7elSOdzfyL5ioM=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Profiles\\n4qao50i.55q.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\szdviiea.cku.webp",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Profiles/szdviiea.cku#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "u3fsoyvy7v",
+      "Integrity": "hnTw/fwafZq0MAxR/Yw6b6/6bin+Ce37aWyZhWUvMZk=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Profiles\\szdviiea.cku.webp"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\user-1.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Profiles/user-1#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "n7k166sykh",
+      "Integrity": "bQXjzg/FKaKB4lslAipHQKgFBECG7YFFdkIReOPjh00=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Profiles\\user-1.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\zxgmgwns.iyu.jpg",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Profiles/zxgmgwns.iyu#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "lj1e7gy60p",
+      "Integrity": "UUbRpgjJM54rEgJ6tzitlymSlAgAgBtnSlDjderMapg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Profiles\\zxgmgwns.iyu.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE0092-blame1-17-3-2025.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Sanctions/TE0092-blame1-17-3-2025#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "3ik12t6ojf",
+      "Integrity": "C1R4YxqWlNQCK3cVFGLn5vKwwr74T5951GD/Et9T4mM=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Sanctions\\TE0092-blame1-17-3-2025.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE0092-blame3-17-3-2025.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Sanctions/TE0092-blame3-17-3-2025#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "noq50i9fb0",
+      "Integrity": "qRG0e/G+qUPBAsvnxNidNs6SQtkCgqZg+l/orVHUVRM=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Sanctions\\TE0092-blame3-17-3-2025.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE322940-avertissement-4-8-2024.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Sanctions/TE322940-avertissement-4-8-2024#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "785d2q8ly2",
+      "Integrity": "twV/b3oeusg2K5TeJ/GTK+NPfIYCNgM4xr5cPgz6jqQ=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Sanctions\\TE322940-avertissement-4-8-2024.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE322940-blame1-5-8-2024.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Sanctions/TE322940-blame1-5-8-2024#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "9a7r92f85i",
+      "Integrity": "X8FfsEAdBFbV0/0P4CBH2/Xmyh2i13YBbMH77G5alZE=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Sanctions\\TE322940-blame1-5-8-2024.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE3693768-avertissement-3-8-2024.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Sanctions/TE3693768-avertissement-3-8-2024#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "i8m04ae4o1",
+      "Integrity": "bsMGihUOI6HI/7NOrGj5mQ0pi5ylhcaf6eINqHGlJ8E=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Sanctions\\TE3693768-avertissement-3-8-2024.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE384058-blame1-8-7-2024.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Sanctions/TE384058-blame1-8-7-2024#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "z6cvsdks96",
+      "Integrity": "hYBkrNUrwifVoY/K7F3bLXGLwf7U/RUiarzc9DVIom4=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Sanctions\\TE384058-blame1-8-7-2024.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE789000-blame1-9-7-2024.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Sanctions/TE789000-blame1-9-7-2024#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "9hba2dsb2h",
+      "Integrity": "Y5FC6IxflPLWv7BVUTv2ABOAX5v0AmM+TjF0/PwLr8Y=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Sanctions\\TE789000-blame1-9-7-2024.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Uploads.cs",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Uploads#[.{fingerprint}]?.cs",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "zg6qjux7wd",
+      "Integrity": "Q56B5RXm0RlWUxxrFx9ZYnVyKmbHl2hYwFlR95bS3Gw=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Uploads.cs"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "Attachments/1t5uoxju.dnc.g2n1n3og4u.mp4",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\1t5uoxju.dnc.mp4",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "7627603"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "video/mp4"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"CA44ozSFDDdXFTenbnL88x4Ie6p2eBrfipExii/Zy9U=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "g2n1n3og4u"
+        },
+        {
+          "Name": "label",
+          "Value": "Attachments/1t5uoxju.dnc.mp4"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-CA44ozSFDDdXFTenbnL88x4Ie6p2eBrfipExii/Zy9U="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/1t5uoxju.dnc.mp4",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\1t5uoxju.dnc.mp4",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "7627603"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "video/mp4"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"CA44ozSFDDdXFTenbnL88x4Ie6p2eBrfipExii/Zy9U=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-CA44ozSFDDdXFTenbnL88x4Ie6p2eBrfipExii/Zy9U="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/brd0xkua.hxt.m3u",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\brd0xkua.hxt.m3u",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "82284"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "audio/x-mpegurl"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"p9acpv4il5Ns0DfDsKMQiLU1UMyrMS41WUJHfRXR6og=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-p9acpv4il5Ns0DfDsKMQiLU1UMyrMS41WUJHfRXR6og="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/brd0xkua.hxt.z9cycumpmv.m3u",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\brd0xkua.hxt.m3u",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "82284"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "audio/x-mpegurl"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"p9acpv4il5Ns0DfDsKMQiLU1UMyrMS41WUJHfRXR6og=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "z9cycumpmv"
+        },
+        {
+          "Name": "label",
+          "Value": "Attachments/brd0xkua.hxt.m3u"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-p9acpv4il5Ns0DfDsKMQiLU1UMyrMS41WUJHfRXR6og="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/cjjrrzn4.if3.mvga3sp01r.png",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\cjjrrzn4.if3.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "475965"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Dim8f5Vq4kjZFDR9Ui1mIsiP09qJdWVj6kXKfAXw1gU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "mvga3sp01r"
+        },
+        {
+          "Name": "label",
+          "Value": "Attachments/cjjrrzn4.if3.png"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Dim8f5Vq4kjZFDR9Ui1mIsiP09qJdWVj6kXKfAXw1gU="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/cjjrrzn4.if3.png",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\cjjrrzn4.if3.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "475965"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Dim8f5Vq4kjZFDR9Ui1mIsiP09qJdWVj6kXKfAXw1gU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Dim8f5Vq4kjZFDR9Ui1mIsiP09qJdWVj6kXKfAXw1gU="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/exmhe5u1.zeq.9j1yi6jpko.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\exmhe5u1.zeq.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "98207"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"RdZrBgg9puM2HQy2h/jTs32NSFPu/sHpefpV4BZ3SPk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "9j1yi6jpko"
+        },
+        {
+          "Name": "label",
+          "Value": "Attachments/exmhe5u1.zeq.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-RdZrBgg9puM2HQy2h/jTs32NSFPu/sHpefpV4BZ3SPk="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/exmhe5u1.zeq.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\exmhe5u1.zeq.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "98207"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"RdZrBgg9puM2HQy2h/jTs32NSFPu/sHpefpV4BZ3SPk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-RdZrBgg9puM2HQy2h/jTs32NSFPu/sHpefpV4BZ3SPk="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/j1othm5i.hrp.5g5jkzaian.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\j1othm5i.hrp.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "7546"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"qz0AtixIpNOf5iIlT/Y0OjyYGiT80vyN4HpkCj+eC6k=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "5g5jkzaian"
+        },
+        {
+          "Name": "label",
+          "Value": "Attachments/j1othm5i.hrp.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-qz0AtixIpNOf5iIlT/Y0OjyYGiT80vyN4HpkCj+eC6k="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/j1othm5i.hrp.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\j1othm5i.hrp.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "7546"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"qz0AtixIpNOf5iIlT/Y0OjyYGiT80vyN4HpkCj+eC6k=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-qz0AtixIpNOf5iIlT/Y0OjyYGiT80vyN4HpkCj+eC6k="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/jgirxftf.jsc.9j1yi6jpko.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\jgirxftf.jsc.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "98207"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"RdZrBgg9puM2HQy2h/jTs32NSFPu/sHpefpV4BZ3SPk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "9j1yi6jpko"
+        },
+        {
+          "Name": "label",
+          "Value": "Attachments/jgirxftf.jsc.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-RdZrBgg9puM2HQy2h/jTs32NSFPu/sHpefpV4BZ3SPk="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/jgirxftf.jsc.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\jgirxftf.jsc.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "98207"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"RdZrBgg9puM2HQy2h/jTs32NSFPu/sHpefpV4BZ3SPk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-RdZrBgg9puM2HQy2h/jTs32NSFPu/sHpefpV4BZ3SPk="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE12345-ep-13-7-2024.7pvw62f3t7.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE12345-ep-13-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hdnzlR6XJj2g9EcO3UkmaAbRR/yUbaC/ErCvhGYsx5k=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "7pvw62f3t7"
+        },
+        {
+          "Name": "label",
+          "Value": "Meetings/TE12345-ep-13-7-2024.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-hdnzlR6XJj2g9EcO3UkmaAbRR/yUbaC/ErCvhGYsx5k="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE12345-ep-13-7-2024.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE12345-ep-13-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hdnzlR6XJj2g9EcO3UkmaAbRR/yUbaC/ErCvhGYsx5k=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-hdnzlR6XJj2g9EcO3UkmaAbRR/yUbaC/ErCvhGYsx5k="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE384058-ep-13-7-2024.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE384058-ep-13-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Nr3w78Xye1mrgblgcbcaWIzelcGKqeQyDCBxNSpMQpI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Nr3w78Xye1mrgblgcbcaWIzelcGKqeQyDCBxNSpMQpI="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE384058-ep-13-7-2024.qs0flj38pi.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE384058-ep-13-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Nr3w78Xye1mrgblgcbcaWIzelcGKqeQyDCBxNSpMQpI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "qs0flj38pi"
+        },
+        {
+          "Name": "label",
+          "Value": "Meetings/TE384058-ep-13-7-2024.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Nr3w78Xye1mrgblgcbcaWIzelcGKqeQyDCBxNSpMQpI="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE384058-ep-7-7-2024.oiyitfxj2q.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE384058-ep-7-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"QCgOYmADPgkWR473pHbo1cIUUz8Qc7qdne3BvalWWGI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "oiyitfxj2q"
+        },
+        {
+          "Name": "label",
+          "Value": "Meetings/TE384058-ep-7-7-2024.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-QCgOYmADPgkWR473pHbo1cIUUz8Qc7qdne3BvalWWGI="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE384058-ep-7-7-2024.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE384058-ep-7-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"QCgOYmADPgkWR473pHbo1cIUUz8Qc7qdne3BvalWWGI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-QCgOYmADPgkWR473pHbo1cIUUz8Qc7qdne3BvalWWGI="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE384058-ep-8-7-2024.o8fi38by98.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE384058-ep-8-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"WK9dY7qRYF/X3htGBt7gltOGCFHKVMVA4Cbhh92YbdI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "o8fi38by98"
+        },
+        {
+          "Name": "label",
+          "Value": "Meetings/TE384058-ep-8-7-2024.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-WK9dY7qRYF/X3htGBt7gltOGCFHKVMVA4Cbhh92YbdI="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE384058-ep-8-7-2024.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE384058-ep-8-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"WK9dY7qRYF/X3htGBt7gltOGCFHKVMVA4Cbhh92YbdI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-WK9dY7qRYF/X3htGBt7gltOGCFHKVMVA4Cbhh92YbdI="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/thumb-1920-1173464.bydgehfzse.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\thumb-1920-1173464.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "320183"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"owzwIdFdooJhd0n1p9Ph82XeIEvGo2YetlrapEvSHh8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "bydgehfzse"
+        },
+        {
+          "Name": "label",
+          "Value": "Meetings/thumb-1920-1173464.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-owzwIdFdooJhd0n1p9Ph82XeIEvGo2YetlrapEvSHh8="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/thumb-1920-1173464.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\thumb-1920-1173464.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "320183"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"owzwIdFdooJhd0n1p9Ph82XeIEvGo2YetlrapEvSHh8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-owzwIdFdooJhd0n1p9Ph82XeIEvGo2YetlrapEvSHh8="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/2nkhy1tn.cey.1kh5e8xrqn.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\2nkhy1tn.cey.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "12636"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "1kh5e8xrqn"
+        },
+        {
+          "Name": "label",
+          "Value": "Profiles/2nkhy1tn.cey.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/2nkhy1tn.cey.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\2nkhy1tn.cey.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "12636"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/5x0xpb0g.w0q.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\5x0xpb0g.w0q.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "9637"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"WIW5lO24w/TXu3dsRKkTlbusOeaib7jYUsEoActOVcg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-WIW5lO24w/TXu3dsRKkTlbusOeaib7jYUsEoActOVcg="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/5x0xpb0g.w0q.s7xymulhs0.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\5x0xpb0g.w0q.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "9637"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"WIW5lO24w/TXu3dsRKkTlbusOeaib7jYUsEoActOVcg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "s7xymulhs0"
+        },
+        {
+          "Name": "label",
+          "Value": "Profiles/5x0xpb0g.w0q.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-WIW5lO24w/TXu3dsRKkTlbusOeaib7jYUsEoActOVcg="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/fulkgfj4.hrm.1kh5e8xrqn.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\fulkgfj4.hrm.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "12636"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "1kh5e8xrqn"
+        },
+        {
+          "Name": "label",
+          "Value": "Profiles/fulkgfj4.hrm.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/fulkgfj4.hrm.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\fulkgfj4.hrm.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "12636"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/idaa42in.jex.hy50vqqazj.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\idaa42in.jex.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4456"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"KWUkuHNztgkaS3UQYXdtjuL0K6W/boxkAkPyX1guOLE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "hy50vqqazj"
+        },
+        {
+          "Name": "label",
+          "Value": "Profiles/idaa42in.jex.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-KWUkuHNztgkaS3UQYXdtjuL0K6W/boxkAkPyX1guOLE="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/idaa42in.jex.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\idaa42in.jex.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4456"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"KWUkuHNztgkaS3UQYXdtjuL0K6W/boxkAkPyX1guOLE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-KWUkuHNztgkaS3UQYXdtjuL0K6W/boxkAkPyX1guOLE="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/jrg3rsfb.fnv.1kh5e8xrqn.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\jrg3rsfb.fnv.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "12636"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "1kh5e8xrqn"
+        },
+        {
+          "Name": "label",
+          "Value": "Profiles/jrg3rsfb.fnv.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/jrg3rsfb.fnv.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\jrg3rsfb.fnv.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "12636"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/mw1ovimr.rij.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\mw1ovimr.rij.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "105827"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"B9xke429PoLqVdcdQ4xGJQ+YGqrAe/79AfySLzN59LQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-B9xke429PoLqVdcdQ4xGJQ+YGqrAe/79AfySLzN59LQ="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/mw1ovimr.rij.p0e48rvnpm.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\mw1ovimr.rij.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "105827"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"B9xke429PoLqVdcdQ4xGJQ+YGqrAe/79AfySLzN59LQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "p0e48rvnpm"
+        },
+        {
+          "Name": "label",
+          "Value": "Profiles/mw1ovimr.rij.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-B9xke429PoLqVdcdQ4xGJQ+YGqrAe/79AfySLzN59LQ="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/n4qao50i.55q.4t8kque7ce.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\n4qao50i.55q.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "27663"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"mJsy5ERDucIMF7nfZ1EI4734mK68V7elSOdzfyL5ioM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "4t8kque7ce"
+        },
+        {
+          "Name": "label",
+          "Value": "Profiles/n4qao50i.55q.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-mJsy5ERDucIMF7nfZ1EI4734mK68V7elSOdzfyL5ioM="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/n4qao50i.55q.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\n4qao50i.55q.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "27663"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"mJsy5ERDucIMF7nfZ1EI4734mK68V7elSOdzfyL5ioM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-mJsy5ERDucIMF7nfZ1EI4734mK68V7elSOdzfyL5ioM="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/szdviiea.cku.u3fsoyvy7v.webp",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\szdviiea.cku.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "30078"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hnTw/fwafZq0MAxR/Yw6b6/6bin+Ce37aWyZhWUvMZk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "u3fsoyvy7v"
+        },
+        {
+          "Name": "label",
+          "Value": "Profiles/szdviiea.cku.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-hnTw/fwafZq0MAxR/Yw6b6/6bin+Ce37aWyZhWUvMZk="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/szdviiea.cku.webp",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\szdviiea.cku.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "30078"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hnTw/fwafZq0MAxR/Yw6b6/6bin+Ce37aWyZhWUvMZk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-hnTw/fwafZq0MAxR/Yw6b6/6bin+Ce37aWyZhWUvMZk="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/user-1.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\user-1.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "30954"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bQXjzg/FKaKB4lslAipHQKgFBECG7YFFdkIReOPjh00=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-bQXjzg/FKaKB4lslAipHQKgFBECG7YFFdkIReOPjh00="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/user-1.n7k166sykh.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\user-1.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "30954"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bQXjzg/FKaKB4lslAipHQKgFBECG7YFFdkIReOPjh00=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "n7k166sykh"
+        },
+        {
+          "Name": "label",
+          "Value": "Profiles/user-1.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-bQXjzg/FKaKB4lslAipHQKgFBECG7YFFdkIReOPjh00="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/zxgmgwns.iyu.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\zxgmgwns.iyu.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "38744"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"UUbRpgjJM54rEgJ6tzitlymSlAgAgBtnSlDjderMapg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-UUbRpgjJM54rEgJ6tzitlymSlAgAgBtnSlDjderMapg="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/zxgmgwns.iyu.lj1e7gy60p.jpg",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\zxgmgwns.iyu.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "38744"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"UUbRpgjJM54rEgJ6tzitlymSlAgAgBtnSlDjderMapg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "lj1e7gy60p"
+        },
+        {
+          "Name": "label",
+          "Value": "Profiles/zxgmgwns.iyu.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-UUbRpgjJM54rEgJ6tzitlymSlAgAgBtnSlDjderMapg="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE0092-blame1-17-3-2025.3ik12t6ojf.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE0092-blame1-17-3-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"C1R4YxqWlNQCK3cVFGLn5vKwwr74T5951GD/Et9T4mM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 17 Apr 2025 11:09:34 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "3ik12t6ojf"
+        },
+        {
+          "Name": "label",
+          "Value": "Sanctions/TE0092-blame1-17-3-2025.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-C1R4YxqWlNQCK3cVFGLn5vKwwr74T5951GD/Et9T4mM="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE0092-blame1-17-3-2025.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE0092-blame1-17-3-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"C1R4YxqWlNQCK3cVFGLn5vKwwr74T5951GD/Et9T4mM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 17 Apr 2025 11:09:34 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-C1R4YxqWlNQCK3cVFGLn5vKwwr74T5951GD/Et9T4mM="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE0092-blame3-17-3-2025.noq50i9fb0.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE0092-blame3-17-3-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"qRG0e/G+qUPBAsvnxNidNs6SQtkCgqZg+l/orVHUVRM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 17 Apr 2025 11:22:37 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "noq50i9fb0"
+        },
+        {
+          "Name": "label",
+          "Value": "Sanctions/TE0092-blame3-17-3-2025.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-qRG0e/G+qUPBAsvnxNidNs6SQtkCgqZg+l/orVHUVRM="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE0092-blame3-17-3-2025.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE0092-blame3-17-3-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"qRG0e/G+qUPBAsvnxNidNs6SQtkCgqZg+l/orVHUVRM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 17 Apr 2025 11:22:37 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-qRG0e/G+qUPBAsvnxNidNs6SQtkCgqZg+l/orVHUVRM="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE322940-avertissement-4-8-2024.785d2q8ly2.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE322940-avertissement-4-8-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"twV/b3oeusg2K5TeJ/GTK+NPfIYCNgM4xr5cPgz6jqQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "785d2q8ly2"
+        },
+        {
+          "Name": "label",
+          "Value": "Sanctions/TE322940-avertissement-4-8-2024.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-twV/b3oeusg2K5TeJ/GTK+NPfIYCNgM4xr5cPgz6jqQ="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE322940-avertissement-4-8-2024.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE322940-avertissement-4-8-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"twV/b3oeusg2K5TeJ/GTK+NPfIYCNgM4xr5cPgz6jqQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-twV/b3oeusg2K5TeJ/GTK+NPfIYCNgM4xr5cPgz6jqQ="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE322940-blame1-5-8-2024.9a7r92f85i.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE322940-blame1-5-8-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4515089"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"X8FfsEAdBFbV0/0P4CBH2/Xmyh2i13YBbMH77G5alZE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "9a7r92f85i"
+        },
+        {
+          "Name": "label",
+          "Value": "Sanctions/TE322940-blame1-5-8-2024.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-X8FfsEAdBFbV0/0P4CBH2/Xmyh2i13YBbMH77G5alZE="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE322940-blame1-5-8-2024.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE322940-blame1-5-8-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4515089"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"X8FfsEAdBFbV0/0P4CBH2/Xmyh2i13YBbMH77G5alZE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-X8FfsEAdBFbV0/0P4CBH2/Xmyh2i13YBbMH77G5alZE="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE3693768-avertissement-3-8-2024.i8m04ae4o1.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE3693768-avertissement-3-8-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4515089"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bsMGihUOI6HI/7NOrGj5mQ0pi5ylhcaf6eINqHGlJ8E=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "i8m04ae4o1"
+        },
+        {
+          "Name": "label",
+          "Value": "Sanctions/TE3693768-avertissement-3-8-2024.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-bsMGihUOI6HI/7NOrGj5mQ0pi5ylhcaf6eINqHGlJ8E="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE3693768-avertissement-3-8-2024.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE3693768-avertissement-3-8-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4515089"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bsMGihUOI6HI/7NOrGj5mQ0pi5ylhcaf6eINqHGlJ8E=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-bsMGihUOI6HI/7NOrGj5mQ0pi5ylhcaf6eINqHGlJ8E="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE384058-blame1-8-7-2024.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE384058-blame1-8-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hYBkrNUrwifVoY/K7F3bLXGLwf7U/RUiarzc9DVIom4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-hYBkrNUrwifVoY/K7F3bLXGLwf7U/RUiarzc9DVIom4="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE384058-blame1-8-7-2024.z6cvsdks96.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE384058-blame1-8-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hYBkrNUrwifVoY/K7F3bLXGLwf7U/RUiarzc9DVIom4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "z6cvsdks96"
+        },
+        {
+          "Name": "label",
+          "Value": "Sanctions/TE384058-blame1-8-7-2024.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-hYBkrNUrwifVoY/K7F3bLXGLwf7U/RUiarzc9DVIom4="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE789000-blame1-9-7-2024.9hba2dsb2h.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE789000-blame1-9-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Y5FC6IxflPLWv7BVUTv2ABOAX5v0AmM+TjF0/PwLr8Y=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "9hba2dsb2h"
+        },
+        {
+          "Name": "label",
+          "Value": "Sanctions/TE789000-blame1-9-7-2024.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Y5FC6IxflPLWv7BVUTv2ABOAX5v0AmM+TjF0/PwLr8Y="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE789000-blame1-9-7-2024.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE789000-blame1-9-7-2024.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5570756"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Y5FC6IxflPLWv7BVUTv2ABOAX5v0AmM+TjF0/PwLr8Y=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Y5FC6IxflPLWv7BVUTv2ABOAX5v0AmM+TjF0/PwLr8Y="
+        }
+      ]
+    },
+    {
+      "Route": "Uploads.cs",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Uploads.cs",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "82"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Q56B5RXm0RlWUxxrFx9ZYnVyKmbHl2hYwFlR95bS3Gw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Q56B5RXm0RlWUxxrFx9ZYnVyKmbHl2hYwFlR95bS3Gw="
+        }
+      ]
+    },
+    {
+      "Route": "Uploads.zg6qjux7wd.cs",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Uploads.cs",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "82"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Q56B5RXm0RlWUxxrFx9ZYnVyKmbHl2hYwFlR95bS3Gw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 20 Sep 2024 01:55:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "zg6qjux7wd"
+        },
+        {
+          "Name": "label",
+          "Value": "Uploads.cs"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Q56B5RXm0RlWUxxrFx9ZYnVyKmbHl2hYwFlR95bS3Gw="
+        }
+      ]
+    }
+  ]
+}

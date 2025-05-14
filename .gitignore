@@ -1,0 +1,9 @@
+
+# Ignore Migrations
+Migrations/
+# Ignore attachments
+wwwroot/Attachments
+# Ignore profiles
+wwwroot/Profiles
+# Ignore .vs folder 
+.vs/

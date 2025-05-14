@@ -1,0 +1,55 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="wwwroot\Uploads.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\Profiles\1fetpydg.vo3.jpg" />
+    <None Include="wwwroot\Profiles\2ey2uegg.v3i.jpg" />
+    <None Include="wwwroot\Profiles\3vtdnagg.3qa.jpg" />
+    <None Include="wwwroot\Profiles\a0aey4j5.bbf.jpg" />
+    <None Include="wwwroot\Profiles\bicbwsih.qz5.jpg" />
+    <None Include="wwwroot\Profiles\byj02tqg.gwg.png" />
+    <None Include="wwwroot\Profiles\eiqo3hbc.ldc.png" />
+    <None Include="wwwroot\Profiles\gjmh0lel.jvw.jpg" />
+    <None Include="wwwroot\Profiles\h5khnslr.3r5.jpg" />
+    <None Include="wwwroot\Profiles\hhnlygfu.duh.png" />
+    <None Include="wwwroot\Profiles\ho23zj0i.lhd.jpg" />
+    <None Include="wwwroot\Profiles\j20hcuqj.mvd.jpg" />
+    <None Include="wwwroot\Profiles\rltromaz.55v.jpg" />
+    <None Include="wwwroot\Profiles\urpwb4al.gt3.jpg" />
+    <None Include="wwwroot\Profiles\user-1.jpg" />
+    <None Include="wwwroot\Profiles\wzeevedz.zk2.jpg" />
+    <None Include="wwwroot\Profiles\ydqmjbg1.psu.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.28" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.17" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="6.0.29" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="7.0.17" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="7.0.17">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="7.5.0" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="6.0.16" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="7.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\Attachments\" />
+    <Folder Include="wwwroot\Meetings\" />
+    <Folder Include="wwwroot\Sanctions\" />
+  </ItemGroup>
+
+</Project>

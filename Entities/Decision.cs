@@ -1,0 +1,23 @@
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace MesureDisciplinaire.Entities
+{
+    public class Decision
+    {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int Id { get; set; }
+
+        public int SanctionId { get; set; }
+        [ForeignKey("SanctionId")]
+        public virtual SanctionRequest? Sanction { get; set; }
+
+        public string EmployeeNewStatus { get; set; }
+        public DateTime Decision_Date { get; set; }
+        public string ? Attachment { get; set; }
+
+        public virtual Meeting? Meeting { get; set; }
+
+    }
+}
