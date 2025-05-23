@@ -21,58 +21,86 @@ namespace MesureDisciplinaire.Controllers
         public async Task<IActionResult> GetEmployees()
         {
 
-            List<Employee> result = await _employeeService.GetEmployees();
+            List<Entities.Employee> result = await _employeeService.GetEmployees();
             if (result == null)
                 return NotFound();
 
             return Ok(result);
+        }
+        [HttpGet("{id}")]
+        public async Task<ActionResult<Entities.Employee>> getEmployeeById(string id)
+        {
+            var employee = await _employeeService.getEmployeeById(id);
+            if (employee == null)
+            {
+                return NotFound();
+            }
+            return Ok(employee);
+
         }
 
         [HttpGet("BU")]
         public async Task<IActionResult> GetEmployeesByBU( string bu )
         {
 
-            List<Employee> result = await _employeeService.getEmployeesByBU(bu);
+            List<Entities.Employee> result = await _employeeService.getEmployeesByBU(bu);
             if (result == null)
                 return NotFound();
 
             return Ok(result);
         }
-
         [HttpPost]
-        public async Task<IActionResult> AddArabicInfo([FromBody] UserAr userAr)
+        public async Task<ActionResult<Entities.Employee>> createEmployee([FromForm] Entities.Employee employee)
         {
-            if (userAr is null )
-                return BadRequest("object is empty or null ");
-
-            await _employeeService.AddUserArs(userAr);
-            return Ok("Done");
-        }
+            var employeex = await _employeeService.getEmployeeById(employee.Id);
 
 
-        [HttpGet("getArInfotest")]
-        public async Task<IActionResult> GetEmployeesArInfo(string userId)
-        {
-
-            UserAr result = await _employeeService.GetUserArs(userId);
-            if (result == null)
-                return NotFound();
-
-            return Ok(result);
-        }
-
-        [HttpGet("getArInfo")]
-        public async Task<IActionResult> GetDocumentParams(int sanctionId)
-        {
-            var result = await _employeeService.GetDocumentParams(sanctionId);
-
-            if (result == null)
+            if (employeex == null)
             {
-                return NotFound();
+                await _employeeService.createEmployee(employee);
+                return Ok(new { Message = "Created Successfully" });
+            }
+            else
+            {
+                return Ok(new { Message = "Already exists !" });
             }
 
-            return Ok(result);
         }
+
+        //[HttpPost]
+        //public async Task<IActionResult> AddArabicInfo([FromBody] UserAr userAr)
+        //{
+        //    if (userAr is null )
+        //        return BadRequest("object is empty or null ");
+
+        //    await _employeeService.AddUserArs(userAr);
+        //    return Ok("Done");
+        //}
+
+
+        //[HttpGet("getArInfotest")]
+        //public async Task<IActionResult> GetEmployeesArInfo(string userId)
+        //{
+
+        //    UserAr result = await _employeeService.GetUserArs(userId);
+        //    if (result == null)
+        //        return NotFound();
+
+        //    return Ok(result);
+        //}
+
+        //[HttpGet("getArInfo")]
+        //public async Task<IActionResult> GetDocumentParams(int sanctionId)
+        //{
+        //    var result = await _employeeService.GetDocumentParams(sanctionId);
+
+        //    if (result == null)
+        //    {
+        //        return NotFound();
+        //    }
+
+        //    return Ok(result);
+        //}
 
         [HttpGet("GetEmployeeWithStatistics")]
         public async Task<IActionResult> GetEmployeeWithStatistics( string userId)
@@ -84,6 +112,20 @@ namespace MesureDisciplinaire.Controllers
             }
             return Ok(employee);
         }
+
+        [HttpPost("addMultiple")]
+        public async Task<IActionResult> ImportMultipleEmployees([FromBody] List<Entities.Employee> employees)
+        {
+            Console.WriteLine("waaaaaaaleadaaaaaaaaw");
+            Console.WriteLine(employees);
+            if (employees == null || employees.Count == 0)
+                return BadRequest("No employees provided.");
+
+            await _employeeService.AddMultipleEmployeesAsync(employees);
+            return Ok(true);
+        }
+
+
 
     }
 }

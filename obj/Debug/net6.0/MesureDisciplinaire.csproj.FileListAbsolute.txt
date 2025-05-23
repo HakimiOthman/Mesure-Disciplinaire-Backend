@@ -615,6 +615,7 @@ C:\Users\ACH\OneDrive\Bureau\MesureDisciplinaireBackend-master\obj\Debug\net6.0\
 C:\Users\ACH\OneDrive\Bureau\MesureDisciplinaireBackend-master\obj\Debug\net6.0\MesureDisciplinaire.csproj.CoreCompileInputs.cache
 C:\Users\ACH\OneDrive\Bureau\MesureDisciplinaireBackend-master\obj\Debug\net6.0\MesureDisciplinaire.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\ACH\OneDrive\Bureau\MesureDisciplinaireBackend-master\obj\Debug\net6.0\MesureDisciplinaire.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\ACH\OneDrive\Bureau\MesureDisciplinaireBackend-master\obj\Debug\net6.0\MesureDisciplinaire.sourcelink.json
 C:\Users\ACH\OneDrive\Bureau\MesureDisciplinaireBackend-master\obj\Debug\net6.0\scopedcss\bundle\MesureDisciplinaire.styles.css
 C:\Users\ACH\OneDrive\Bureau\MesureDisciplinaireBackend-master\obj\Debug\net6.0\staticwebassets.build.json
 C:\Users\ACH\OneDrive\Bureau\MesureDisciplinaireBackend-master\obj\Debug\net6.0\staticwebassets.development.json

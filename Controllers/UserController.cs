@@ -60,7 +60,6 @@ namespace MesureDisciplinaire.Controllers
         {
             
             string password = user.Password;
-            Console.Write("teeeeeeeeeeeeeeeeeeeeeeeeeeeee1");
 
             if (photo != null && photo.Length > 0)
             {
@@ -82,7 +81,6 @@ namespace MesureDisciplinaire.Controllers
             }
             if (user.Password != null)
                 user.Password = _authService.hashPassword(user.Password);
-            Console.Write(user);
             var userx = await _userService.createUser(user);
             if (userx == null)
             {

@@ -113,5 +113,6 @@ namespace MesureDisciplinaire.Data
         public DbSet<RequestStatuses> RequestStatuses { get; set; }
         public DbSet<Decision> Decisions {  get; set; }
         public DbSet<Meeting> Meetings { get; set; }
+        public DbSet<Employee> Employees {  get; set; }
     }
 }

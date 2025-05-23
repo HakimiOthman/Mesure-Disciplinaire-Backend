@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "I2fN++TI0PMqJ60y5daSN3/FLFXf9degtjt5FP7LU+Q=",
+  "Hash": "7m6duZlloEJ1MzJfgBS/Jxzyz4xUjCFJi4cVAqxAyGw=",
   "Source": "MesureDisciplinaire",
   "BasePath": "_content/MesureDisciplinaire",
   "Mode": "Default",
@@ -309,6 +309,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\Profiles\\fulkgfj4.hrm.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\hijzcabj.0cx",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Profiles/hijzcabj#[.{fingerprint}]?.0cx",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "n7k166sykh",
+      "Integrity": "bQXjzg/FKaKB4lslAipHQKgFBECG7YFFdkIReOPjh00=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Profiles\\hijzcabj.0cx"
     },
     {
       "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\idaa42in.jex.jpg",
@@ -1772,6 +1793,88 @@
         {
           "Name": "integrity",
           "Value": "sha256-IaZ30g26AncaQBi5Oeu1U7/spsOXlQgPVhKhZyntb9E="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/hijzcabj.0cx",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\hijzcabj.0cx",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "30954"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bQXjzg/FKaKB4lslAipHQKgFBECG7YFFdkIReOPjh00=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 15 May 2025 02:10:42 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-bQXjzg/FKaKB4lslAipHQKgFBECG7YFFdkIReOPjh00="
+        }
+      ]
+    },
+    {
+      "Route": "Profiles/hijzcabj.n7k166sykh.0cx",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Profiles\\hijzcabj.0cx",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "30954"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bQXjzg/FKaKB4lslAipHQKgFBECG7YFFdkIReOPjh00=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 15 May 2025 02:10:42 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "n7k166sykh"
+        },
+        {
+          "Name": "label",
+          "Value": "Profiles/hijzcabj.0cx"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-bQXjzg/FKaKB4lslAipHQKgFBECG7YFFdkIReOPjh00="
         }
       ]
     },

@@ -19,25 +19,58 @@ namespace MesureDisciplinaire.Services
             _mapper = mapper;
             _dataDbContext = dataDbContext;
         }
-        public async Task<List<Employee>> GetEmployees()
-        {List<User> users = await _dataDbContext.Users.Where(u => u.Account_Status != "Supprimé" && !u.Deleted).ToListAsync();
-            if (users.Count == 0)
+        public async Task<List<Entities.Employee>> GetEmployees()
+        {List<Entities.Employee> employees = await _dataDbContext.Employees.ToListAsync();
+            if (employees.Count == 0)
             {
                 return null;
             }
-            return users.Select(u => _mapper.Map<Employee>(u)).ToList();
+            return employees.Select(u => _mapper.Map<Entities.Employee>(u)).ToList();
         }
-        public async Task<List<Employee>> getEmployeesByBU(string bu)
+        public async Task<Entities.Employee?> getEmployeeById(string id)
         {
-            List<User> users = await _dataDbContext.Users
-                                       .Where(u => (u.Business_Unit == bu || u.Business_Unit == null) &&  !u.Deleted)
-                                       .ToListAsync();
-            if (users.Count == 0)
+            Entities.Employee? employee = await _dataDbContext.Employees.FirstOrDefaultAsync(u => u.Id == id) ;
+            if (employee == null)
             {
                 return null;
             }
-            return users.Select(u => _mapper.Map<Employee>(u)).ToList(); ;
+            return employee;
         }
+        public async Task<Entities.Employee> createEmployee(Entities.Employee employee)
+        {
+            _dataDbContext.Employees.Add(employee);
+            await _dataDbContext.SaveChangesAsync();
+            return employee;
+        }
+        public async Task<bool> AddMultipleEmployeesAsync(List<Entities.Employee> employees)
+        {
+            try
+            {
+                foreach (var emp in employees)
+                {
+                    _dataDbContext.Employees.Add(emp);
+                }
+                await _dataDbContext.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        public async Task<List<Entities.Employee>> getEmployeesByBU(string bu)
+        {
+            List<Entities.Employee> employees = await _dataDbContext.Employees
+                                       .Where(u => (u.Business_Unit == bu || u.Business_Unit == null))
+                                       .ToListAsync();
+            if (employees.Count == 0)
+            {
+                return null;
+            }
+            return employees.Select(u => _mapper.Map<Entities.Employee>(u)).ToList(); ;
+        }
+
         public async Task<UserAr> AddUserArs(UserAr userAr)
         {
             try
@@ -76,6 +109,7 @@ namespace MesureDisciplinaire.Services
 
             return res;
         }
+
         public async Task<EmployeeDetailsStatistics> GetEmployeeWithStatistics( string userId)
         {
             EmployeeDetailsStatistics eds =  _mapper.Map<EmployeeDetailsStatistics>( await _dataDbContext.Users.FirstOrDefaultAsync( u => u.Id == userId));

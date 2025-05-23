@@ -150,6 +150,7 @@ namespace MesureDisciplinaire.Services
         public async Task DeleteUser(string id)
         {
             var user = await _dataDbContext.Users.FindAsync(id);
+            Console.Write(user);
             if (user == null)
             {
                 throw new ArgumentException("User not found");

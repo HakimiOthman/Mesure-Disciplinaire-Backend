@@ -1,30 +1,34 @@
-﻿namespace MesureDisciplinaire.Models
+﻿using System.ComponentModel.DataAnnotations;
+namespace MesureDisciplinaire.Models
 {
     public class Employee
     {
-        public string Id { get; set; }
-        public string CIN { get; set; }
-        public string First_Name { get; set; }
-        public string Last_Name { get; set; }
+        
+            [Key]
+            public string? Id { get; set; }
 
-        public string Address { get; set; }
-        public string Email { get; set; }
+            public string? Cin { get; set; } = null;
+            public string? Gender { get; set; } = null;
+            public string? Last_Name { get; set; } = null;
+            public string? First_Name { get; set; } = null;
+            public string? Address { get; set; } = null;
+            public string? Tel { get; set; } = null;
+            public string? Position { get; set; } = null;
+            public string? Site { get; set; } = null;
+            public string? Department { get; set; } = null;
+            public string? Business_Unit { get; set; } = null;
+            public string? Segment { get; set; } = null;
+            public string? Local_Job_Title { get; set; } = null;
+            public DateTime? Hiring_Date { get; set; }
+            public string? Email { get; set; } = null;
+            public string? Status { get; set; } = null;
 
-        public DateTime Hiring_Date { get; set; }
-        public string Gender { get; set; }
-        public string Tel { get; set; }
-        public string Status { get; set; }
-        public string Contract_Type { get; set; }
-        public string Position { get; set; }
-        public string Local_Job_Title { get; set; }
-        public string Site_Code { get; set; }
-        public string Site { get; set; }
-        public string Department { get; set; }
-        public string Business_Unit { get; set; }
-        public string Segment { get; set; }
-        public string SupervisorId { get; set; }
-        public Employee Supervisor { get; set; }
-        public DateTime CreationDate { get; set; }
-        public string? photo { get; set; }
-    }
+            public string? SupervisorId { get; set; } = null;  // You can replace string with another entity if needed
+
+            //public string? Contract_Type { get; set; } = null;
+            public bool WithAccount { get; set; } = false;
+            public string? Account_Status { get; set; } = null;
+            public string? Role { get; set; } = null;
+        }
+
 }

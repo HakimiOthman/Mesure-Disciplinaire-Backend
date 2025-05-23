@@ -8,8 +8,8 @@ namespace MesureDisciplinaire.Helpers
         public AutoMapper() {
             CreateMap<User, RegisterModel>();
             CreateMap<RegisterModel, User>();
-            CreateMap<Employee, User>();
-            CreateMap<User, Employee>();
+            CreateMap<Entities.Employee, User>();
+            CreateMap<User, Entities.Employee>();
             CreateMap<SanctionRequest, SanctionRequestModel>();
             CreateMap<SanctionRequestModel, SanctionRequest>();
             CreateMap<EmployeeDetailsStatistics, User>();
