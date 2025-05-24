@@ -1,8 +1,11 @@
 ﻿using MesureDisciplinaire.Entities;
+using MesureDisciplinaire.Helpers;
+using MesureDisciplinaire.Hubs;
 using MesureDisciplinaire.Interfaces;
 using MesureDisciplinaire.Models;
 using MesureDisciplinaire.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 
 namespace MesureDisciplinaire.Controllers
 {
@@ -10,7 +13,11 @@ namespace MesureDisciplinaire.Controllers
     [ApiController]
     public class EmployeeController : ControllerBase
     {
-        private readonly IEmployeeService _employeeService; 
+        private readonly IEmployeeService _employeeService;
+        private readonly INotificationService _notificationService;
+        private readonly IHubContext<NotificationHub> _hub;
+        private readonly TimerManager _timer;
+        private readonly IWebHostEnvironment _env;
 
         public EmployeeController(IEmployeeService employeeService) 
         { 
@@ -23,7 +30,7 @@ namespace MesureDisciplinaire.Controllers
 
             List<Entities.Employee> result = await _employeeService.GetEmployees();
             if (result == null)
-                return NotFound();
+                return Ok(new { message = "No Employees Found" });  
 
             return Ok(result);
         }
@@ -37,6 +44,41 @@ namespace MesureDisciplinaire.Controllers
             }
             return Ok(employee);
 
+        }
+        [HttpDelete("{id}")]    
+        public async Task<IActionResult> DeleteEmployee(string id)
+        {
+            try
+            {
+                //Console.WriteLine("iohoihoihoihn");
+                //await _hub.Clients.All.SendAsync("RecievNotification", _notificationService.sendInternNotToAdmin());
+                //Console.WriteLine("UIGIUGIUIUGUI");
+                await _employeeService.DeleteEmployee(id);
+
+
+                //Console.WriteLine("=========> notification sent ");
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("==========> " + e);
+                Console.WriteLine("============");
+                return NotFound();
+            }
+            return Ok(new { message = "Employee Deleted Successfully!", success = true });
+
+        }
+        [HttpDelete("removeEmployee/{id}")]
+        public async Task<IActionResult> RemoveUser(string id)
+        {
+            try
+            {
+                await _employeeService.RemoveEmployee(id);
+            }
+            catch (Exception e)
+            {
+                return NotFound();
+            }
+            return Ok(new { message = "Employee Removed Successfully!", success = true });
         }
 
         [HttpGet("BU")]

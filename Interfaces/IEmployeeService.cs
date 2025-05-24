@@ -5,6 +5,10 @@ namespace MesureDisciplinaire.Interfaces
 {
     public interface IEmployeeService
     {
+        public Task DeleteEmployee(string id);
+        public Task RemoveEmployee(string id);
+        //public Task<string> UpdateEmployeeAccount(string id, dynamic employee);
+        //public Task<string> UpdateEmployee(string id, Entities.Employee employee);
         Task<bool> AddMultipleEmployeesAsync(List<Entities.Employee> employees);
         public Task<Entities.Employee> createEmployee(Entities.Employee employee);
         public Task<Entities.Employee?> getEmployeeById(string id);

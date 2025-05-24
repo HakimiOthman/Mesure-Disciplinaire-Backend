@@ -20,7 +20,8 @@ namespace MesureDisciplinaire.Services
             _dataDbContext = dataDbContext;
         }
         public async Task<List<Entities.Employee>> GetEmployees()
-        {List<Entities.Employee> employees = await _dataDbContext.Employees.ToListAsync();
+        {
+            List<Entities.Employee> employees = await _dataDbContext.Employees.Where(u => u.Account_Status != "Supprimé").ToListAsync();
             if (employees.Count == 0)
             {
                 return null;
@@ -41,6 +42,43 @@ namespace MesureDisciplinaire.Services
             _dataDbContext.Employees.Add(employee);
             await _dataDbContext.SaveChangesAsync();
             return employee;
+        }
+        public async Task DeleteEmployee(string id)
+        {
+            var employee = await _dataDbContext.Employees.FindAsync(id);
+            Console.Write(employee);
+            if (employee == null)
+            {
+                throw new ArgumentException("Employee not found");
+            }
+
+            _dataDbContext.Employees.Remove(employee);
+            //Maybe w'll need supervisor info
+            //update the supervisor value in users included
+            foreach (var item in _dataDbContext.Employees.Where(u => u.SupervisorId == id))
+            {
+                item.SupervisorId = null;
+            }
+            await _dataDbContext.SaveChangesAsync();
+
+        }
+        public async Task RemoveEmployee(string id)
+        {
+            var employee = await _dataDbContext.Employees.FindAsync(id);
+            if (employee == null)
+            {
+                throw new ArgumentException("User not found");
+            }
+            employee.Account_Status = "Supprimé";
+            _dataDbContext.Employees.Update(employee);
+            // Maybe w'll need supervisor info
+            ////update the supervisor value in users included
+            foreach (var item in _dataDbContext.Employees.Where(u => u.SupervisorId == id))
+            {
+                item.SupervisorId = null;
+            }
+            await _dataDbContext.SaveChangesAsync();
+
         }
         public async Task<bool> AddMultipleEmployeesAsync(List<Entities.Employee> employees)
         {
