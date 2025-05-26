@@ -67,6 +67,33 @@ namespace MesureDisciplinaire.Controllers
             return Ok(new { message = "Employee Deleted Successfully!", success = true });
 
         }
+        [HttpPut("{id}")]
+        public async Task<IActionResult> PutUser(string id, [FromForm] Entities.Employee employee)
+        {
+            
+            try
+            {
+                Console.WriteLine(employee);
+                Console.WriteLine("AHJBJAHJJAJA");
+                Console.WriteLine(id);
+
+                String response = await _employeeService.UpdateEmployee(id, employee);
+                if (response == "No changes made")
+                {
+                    return NoContent();
+                }
+                else if (response == "Success")
+                {
+                    return  Ok(new { message = "Employee updated Successfully!", success = true }); ;
+                }
+                return StatusCode(500, response);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("=============> exception " + ex.Message);
+                return BadRequest();
+            }
+        }
         [HttpDelete("removeEmployee/{id}")]
         public async Task<IActionResult> RemoveUser(string id)
         {

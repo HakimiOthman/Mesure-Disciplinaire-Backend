@@ -80,6 +80,51 @@ namespace MesureDisciplinaire.Services
             await _dataDbContext.SaveChangesAsync();
 
         }
+        public async Task<string> UpdateEmployee(string id, Entities.Employee employee)
+        {
+            try
+            {
+                if (id != employee.Id)
+                    return "User ID mismatch";
+
+                var existingEmployee = await _dataDbContext.Employees.FindAsync(id);
+                if (existingEmployee == null)
+                    return "Employee not found";
+
+                // Update fields safely
+                existingEmployee.Cin = employee.Cin;
+                existingEmployee.Gender = employee.Gender;
+                existingEmployee.Last_Name = employee.Last_Name;
+                existingEmployee.First_Name = employee.First_Name;
+                existingEmployee.Address = employee.Address;
+                existingEmployee.Tel = employee.Tel;
+                existingEmployee.Position = employee.Position;
+                existingEmployee.Site = employee.Site;
+                existingEmployee.Department = employee.Department;
+                existingEmployee.Business_Unit = employee.Business_Unit;
+                existingEmployee.Segment = employee.Segment;
+                existingEmployee.Local_Job_Title = employee.Local_Job_Title;
+                existingEmployee.Hiring_Date = employee.Hiring_Date;
+                existingEmployee.Email = employee.Email;
+                existingEmployee.SupervisorId = employee.SupervisorId;
+                existingEmployee.Account_Status = employee.Account_Status;
+                existingEmployee.Role = employee.Role;
+                existingEmployee.Status = employee.Status;
+                existingEmployee.Birth_Date = employee.Birth_Date;
+
+                // Add or remove as necessary
+
+                int affectedRows = await _dataDbContext.SaveChangesAsync();
+                return affectedRows > 0 ? "Success" : "No changes made";
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(" ==========> Error : " + ex.Message);
+                return "Error: " + ex.Message;
+            }
+        }
+
+
         public async Task<bool> AddMultipleEmployeesAsync(List<Entities.Employee> employees)
         {
             try

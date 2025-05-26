@@ -1,5 +1,6 @@
 ﻿using MesureDisciplinaire.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace MesureDisciplinaire.Data
 {
@@ -104,6 +105,13 @@ namespace MesureDisciplinaire.Data
                .HasOne(d => d.Meeting)
                .WithOne(m => m.Decision)
                .HasForeignKey<Meeting>(m => m.DecisionId);
+
+
+            
+            modelBuilder.Entity<Employee>()
+                .Property(e => e.Birth_Date)
+                .HasColumnType("date");
+
         }
         public DbSet<User> Users { get; set; }
         public DbSet<Notification> Notifications { get; set; }

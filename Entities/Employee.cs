@@ -11,6 +11,7 @@ namespace MesureDisciplinaire.Entities
         public string? Gender { get; set; } = null;
         public string? Last_Name { get; set; } = null;
         public string? First_Name { get; set; } = null;
+        public DateTime? Birth_Date { get; set; }
         public string? Address { get; set; } = null;
         public string? Tel { get; set; } = null;
         public string? Position { get; set; } = null;
