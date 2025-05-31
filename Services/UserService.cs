@@ -33,7 +33,7 @@ namespace MesureDisciplinaire.Services
         public async Task<User?> getUserById(string id) 
         {
             User user = await _dataDbContext.Users
-                                .Include(u => u.Supervisor)
+                                .Include(u => u.SupervisorId)
                                 .FirstOrDefaultAsync(u => u.Id == id);
             if (user == null)
             {

@@ -105,29 +105,29 @@ namespace MesureDisciplinaire.Services
         public async Task<int> getSupervisorsNumber(string requesterId)
         {
             int supNum = 0;
-            User user = await _context.Users
-                                      .Include(u => u.Supervisor)
-                                      .SingleOrDefaultAsync(u => u.Id == requesterId);
-            User supervisor = user?.Supervisor;
+            //User user = await _context.Users
+            //                          .Include(u => u.Supervisor)
+            //                          .SingleOrDefaultAsync(u => u.Id == requesterId);
+            //User supervisor = user?.SupervisorId;
 
-            while (supervisor != null)
-            {
-                if (supervisor.Role == "superadmin" || supervisor.Role == "admin")
-                    break; 
+            //while (supervisor != null)
+            //{
+            //    if (supervisor.Role == "superadmin" || supervisor.Role == "admin")
+            //        break; 
 
-                supNum++;
+            //    supNum++;
 
-                if (supervisor.SupervisorId != null)
-                {
-                    supervisor = await _context.Users
-                                               .Include(u => u.Supervisor)
-                                               .FirstOrDefaultAsync(u => u.Id == supervisor.SupervisorId);
-                }
-                else
-                {
-                    supervisor = null;
-                }
-            }
+            //    if (supervisor.SupervisorId != null)
+            //    {
+            //        supervisor = await _context.Users
+            //                                   .Include(u => u.Supervisor)
+            //                                   .FirstOrDefaultAsync(u => u.Id == supervisor.SupervisorId);
+            //    }
+            //    else
+            //    {
+            //        supervisor = null;
+            //    }
+            //}
             return supNum;
         }
         public async Task SetLevel(SanctionRequestModel sanctionRequestModel)

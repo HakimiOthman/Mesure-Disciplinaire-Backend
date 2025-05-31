@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 namespace MesureDisciplinaire.Models
 {
-    public class Employee
+    public class EmployeeModel
     {
         
             [Key]
@@ -28,8 +28,8 @@ namespace MesureDisciplinaire.Models
 
             //public string? Contract_Type { get; set; } = null;
             public bool WithAccount { get; set; } = false;
-            public string? Account_Status { get; set; } = null;
-            public string? Role { get; set; } = null;
-        }
+            public bool? Deleted { get; set; } = false; // Indicates if the employee is deleted
+
+    }
 
 }

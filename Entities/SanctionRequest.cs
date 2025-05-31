@@ -19,7 +19,7 @@ namespace MesureDisciplinaire.Entities
 
         [ForeignKey("Emloyee")]
         public string EmployeeId { get; set; }
-        public virtual User? Employee { get; set; }
+        public virtual Employee? Employee { get; set; }
 
         [ForeignKey("Requester")]
         public string RequesterId { get; set; }
