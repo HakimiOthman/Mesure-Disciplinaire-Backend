@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 
 namespace MesureDisciplinaire.Entities
@@ -10,6 +11,8 @@ namespace MesureDisciplinaire.Entities
         public string? First_Name { get; set; }
         public string? Last_Name { get; set; }
         public string? Address { get; set; }
+        [ForeignKey("UserId")]
+        public string? UserId { get; set; }
 
         [JsonIgnore]
         public virtual User? user { get; set; }

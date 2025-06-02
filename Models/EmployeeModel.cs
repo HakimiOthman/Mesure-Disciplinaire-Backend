@@ -29,6 +29,8 @@ namespace MesureDisciplinaire.Models
             //public string? Contract_Type { get; set; } = null;
             public bool WithAccount { get; set; } = false;
             public bool? Deleted { get; set; } = false; // Indicates if the employee is deleted
+            public DateTime? CreationDate { get; set; } = DateTime.Now;
+
 
     }
 

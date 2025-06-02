@@ -149,7 +149,7 @@ namespace MesureDisciplinaire.Services
             if (sanction != null)
             {
                 sanction.ValidationLevel = level;
-                sanction.LastValidatorId = sanction.LastValidator?.SupervisorId;
+                //sanction.LastValidatorId = sanction.LastValidator?.SupervisorId;
                 _context.Update(sanction);
                 await _context.SaveChangesAsync();
             }
@@ -214,6 +214,7 @@ namespace MesureDisciplinaire.Services
             //        .ToListAsync();
 
             // a better way to get status of recieved request, si that the user can see if he accepted, refused or none yet respond a request 
+            
             var requests = await _context.SanctionRequests
                .Include(s => s.Statuses)
                .Include(s => s.Employee)
@@ -222,7 +223,7 @@ namespace MesureDisciplinaire.Services
                .Include(s => s.LastValidator )
                .Where(s => s.RequesterId != userId
                    && (s.LastValidatorId == userId
-                   || s.LastValidator.SupervisorId == userId
+                   //|| s.LastValidator.SupervisorId == userId
                    || s.Statuses.Any(st => st.ValidatorId == userId)))
                .ToListAsync();
 
@@ -249,7 +250,7 @@ namespace MesureDisciplinaire.Services
                                 .Include(s => s.Employee)
                                 .Include(s => s.Requester)
                                 .Include(s => s.Fault)
-                                .Where(s => s.LastValidator.SupervisorId == null || s.LastValidatorId == s.RequesterId)
+                                //.Where(s => s.LastValidator.SupervisorId == null || s.LastValidatorId == s.RequesterId)
                                 .ToListAsync();
         }
 
@@ -260,7 +261,7 @@ namespace MesureDisciplinaire.Services
                                 .Include(s => s.Employee)
                                 .Include(s => s.Requester)
                                 .Include(s => s.Fault)
-                                .Where(s => s.LastValidator.SupervisorId == null && (s.Employee.Business_Unit == bu || s.Employee.Business_Unit == ""))
+                                //.Where(s => s.LastValidator.SupervisorId == null && (s.Employee.Business_Unit == bu || s.Employee.Business_Unit == ""))
                                 .ToListAsync();
         }
 

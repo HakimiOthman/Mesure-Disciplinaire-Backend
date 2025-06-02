@@ -27,7 +27,6 @@ namespace MesureDisciplinaire.Autorization
                 //new Claim("uid" , user.Id) ,
                 new Claim(ClaimTypes.Name , user.First_Name + " " + user.Last_Name) ,
                 //new Claim(JwtRegisteredClaimNames.Email, user.Email),
-                new Claim("BU" , user.Business_Unit ?? ""), 
                 new Claim("photo" , user.photo ),
                 new Claim(ClaimTypes.Role, user.Role),
                 new Claim(ClaimTypes.NameIdentifier, user.Id)

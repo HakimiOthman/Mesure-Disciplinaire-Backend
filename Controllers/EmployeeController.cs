@@ -137,9 +137,10 @@ namespace MesureDisciplinaire.Controllers
             return Ok(result);
         }
         [HttpPost]
-        public async Task<ActionResult<Employee>> createEmployee([FromForm] Employee employee)
+        public async Task<ActionResult<Employee>> createEmployee([FromBody] Employee employee)
         {
             var employeex = await _employeeService.getEmployeeById(employee.Id);
+            Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(employee));
 
 
             if (employeex == null)
@@ -212,25 +213,16 @@ namespace MesureDisciplinaire.Controllers
                     };
                 var user = new User
                 {
-                    Id = dto.employeeData.Id ?? string.Empty, // Same ID as employee
-                    CIN = dto.employeeData.Cin ?? string.Empty,
-                    First_Name = dto.employeeData.First_Name ?? string.Empty,
-                    Last_Name = dto.employeeData.Last_Name ?? string.Empty,
-                    Address = dto.employeeData.Address ?? string.Empty,
+                    CIN = dto.userData.CIN ?? string.Empty,
+                    Last_Name = dto.userData.Last_Name ?? string.Empty,
+                    First_Name = dto.userData.First_Name ?? string.Empty,
                     Email = dto.userData.Email ?? string.Empty,
-                    Password = hashPassword(dto.userData.Password ?? string.Empty),
-                    Hiring_Date = dto.employeeData.Hiring_Date ?? DateTime.Now,
-                    Gender = dto.employeeData.Gender ?? string.Empty,
-                    Tel = dto.employeeData.Tel ?? string.Empty,
-                    Status = dto.employeeData.Status ?? string.Empty,
-                    Position = dto.employeeData.Position ?? string.Empty,
-                    Local_Job_Title = dto.employeeData.Local_Job_Title ?? string.Empty,
-                    Site = dto.employeeData.Site ?? string.Empty,
-                    Department = dto.employeeData.Department ?? string.Empty,
-                    Business_Unit = dto.employeeData.Business_Unit ?? string.Empty,
-                    Segment = dto.employeeData.Segment ?? string.Empty,
+                    Password = hashPassword(dto.userData.Password) ?? string.Empty,
+                    EmployeeId = dto.userData.EmployeeId,
+                    //Employee = dto.userData.Employee,
+                    SupervisorId = dto.userData.SupervisorId,
+                    //Supervisor = dto.userData.Supervisor,
                     Account_Status = dto.userData.Account_Status ?? string.Empty,
-                    SupervisorId = dto.userData.SupervisorId ?? dto.employeeData.SupervisorId ?? string.Empty,
                     Role = dto.userData.Role ?? string.Empty,
                     Deleted = false,
                     CreationDate = DateTime.Now
@@ -379,7 +371,8 @@ namespace MesureDisciplinaire.Controllers
             //            return StatusCode(500, new { error = "An error occurred: " + ex.Message });
             //        }
         }
-        public string hashPassword(string password)
+        
+        private string hashPassword(string password)
         {
             // create salt
             var salt = RandomNumberGenerator.GetBytes(saltSize);

@@ -24,16 +24,26 @@ namespace MesureDisciplinaire.Services
             _hubContext = hubContext; 
             _mapper = mapper;
         }
+        [HttpGet]
         public async Task<List<User>> getUsers()
         {
-            List<User> users = await _dataDbContext.Users.Where(u => u.Account_Status != "Supprimé" && !u.Deleted).ToListAsync();
-            return users; 
+            var users = await _dataDbContext.Users
+                .Where(u => u.Account_Status != "Supprimé" && !u.Deleted)
+                .Include(u => u.Employee) // Inclure les infos Employé
+                .ToListAsync();
+
+            return users;
         }
+
+        //public async Task<List<User>> getUsers()
+        //{
+        //    List<User> users = await _dataDbContext.Users.Where(u => u.Account_Status != "Supprimé" && !u.Deleted).ToListAsync();
+        //    return users; 
+        //}
 
         public async Task<User?> getUserById(string id) 
         {
             User user = await _dataDbContext.Users
-                                .Include(u => u.SupervisorId)
                                 .FirstOrDefaultAsync(u => u.Id == id);
             if (user == null)
             {
@@ -41,14 +51,6 @@ namespace MesureDisciplinaire.Services
             }
             user.Password = ""; 
             return user;
-        }
-
-        public async Task<List<User>> getUsersByBU(string bu)
-        {
-            List<User> users = await _dataDbContext.Users
-                                       .Where(u => (u.Business_Unit == bu || u.Business_Unit == null ) && u.Account_Status != "Supprimé" && !u.Deleted)
-                                       .ToListAsync();
-            return users; 
         }
         public async Task<User> createUser(User user)
         {
@@ -145,6 +147,25 @@ namespace MesureDisciplinaire.Services
                 Console.WriteLine(" ==========> Error : " + ex.Message);
                 return ex.Message;
             }
+        }
+        public async Task<string> DeleteEmployeeAccount(string id)
+        {
+            var user = await _dataDbContext.Users.FindAsync(id);
+            if (user == null)
+            {
+                throw new ArgumentException("User not found");
+            }
+            user.Deleted = true;
+            _dataDbContext.Users.Update(user);
+            // Maybe we'll need supervisor info
+            ////update the supervisor value in users included
+            //foreach (var item in _dataDbContext.Users.Where(u => u.SupervisorId == id))
+            //{
+            //    item.Supervisor = null;
+            //    item.SupervisorId = null; 
+            //}
+            await _dataDbContext.SaveChangesAsync();
+            return "Success";
         }
 
         public async Task DeleteUser(string id)

@@ -15,23 +15,11 @@ namespace MesureDisciplinaire.Data
         {
 
             
-            modelBuilder.Entity<User>()
-            .HasOne(u => u.Supervisor)
-            .WithMany()
-            .HasForeignKey(u => u.SupervisorId)
-            .OnDelete(DeleteBehavior.NoAction);
-
-            modelBuilder.Entity<User>()
-                .Property(u => u.SupervisorId)
-                .IsRequired(false);
+        
 
             modelBuilder.Entity<User>()
                 .HasIndex(u => u.Email)
                 .IsUnique();
-
-            modelBuilder.Entity<User>()
-               .HasIndex(u => u.CIN)
-               .IsUnique();
 
             modelBuilder.Entity<Notification>()
                .HasOne(n => n.User)
@@ -108,9 +96,7 @@ namespace MesureDisciplinaire.Data
 
 
             
-            modelBuilder.Entity<Employee>()
-                .Property(e => e.Birth_Date)
-                .HasColumnType("date");
+   
 
         }
         public DbSet<User> Users { get; set; }

@@ -30,14 +30,8 @@ namespace MesureDisciplinaire.Entities
         public virtual Employee? Supervisor { get; set; } = null; 
         public bool WithAccount { get; set; } = false;
         public bool? Deleted { get; set; } = false; // Indicates if the employee is deleted
-        public override string ToString()
-        {
-            return $"Id: {Id}, Cin: {Cin}, Gender: {Gender}, Last_Name: {Last_Name}, First_Name: {First_Name}, " +
-                   $"Birth_Date: {Birth_Date?.ToString("yyyy-MM-dd") ?? "N/A"}, Address: {Address}, Tel: {Tel}, Position: {Position}, " +
-                   $"Site: {Site}, Department: {Department}, Business_Unit: {Business_Unit}, Segment: {Segment}, " +
-                   $"Local_Job_Title: {Local_Job_Title}, Hiring_Date: {Hiring_Date?.ToString("yyyy-MM-dd") ?? "N/A"}, " +
-                   $"Email: {Email}, Status: {Status}, SupervisorId: {SupervisorId}, WithAccount: {WithAccount}, Deleted: {Deleted}";
-        }
+        public DateTime? CreationDate { get; set; } = DateTime.Now;
+
 
     }
 

@@ -133,24 +133,25 @@ namespace MesureDisciplinaire.Services
             return string.Join(delimiter, Convert.ToBase64String(salt), Convert.ToBase64String(hash));
         }
         public async Task DeleteEmployee(string id)
-{
-    var employee = await _dataDbContext.Employees.FindAsync(id);
+        {
+            var employee = await _dataDbContext.Employees.FindAsync(id);
 
-    if (employee == null)
-    {
-        throw new ArgumentException("Employee not found");
-    }
+            if (employee == null)
+            {
+                throw new ArgumentException("Employee not found");
+            }
 
-    // Set SupervisorId = null for all employees supervised by this employee
-    var subordinates = _dataDbContext.Employees.Where(u => u.SupervisorId == id);
-    await foreach (var item in subordinates.AsAsyncEnumerable())
-    {
-        item.SupervisorId = null;
-    }
+            // Set SupervisorId = null for all employees supervised by this employee
+            var subordinates = _dataDbContext.Employees.Where(u => u.SupervisorId == id);
+            await foreach (var item in subordinates.AsAsyncEnumerable())
+            {
+                item.SupervisorId = null;
+            }
+            //await _userService.DeleteEmployeeAccount(id);
 
-    _dataDbContext.Employees.Remove(employee);
-    await _dataDbContext.SaveChangesAsync();
-}
+            _dataDbContext.Employees.Remove(employee);
+            await _dataDbContext.SaveChangesAsync();
+        }
 
         public async Task RemoveEmployee(string id)
         {

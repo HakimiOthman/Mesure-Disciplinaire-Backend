@@ -48,13 +48,6 @@ namespace MesureDisciplinaire.Controllers
         
         }
 
-        [HttpGet("BU")]
-        public async Task<List<User>> getUsersByBU(string bu)
-        {
-            var users = await _userService.getUsersByBU(bu);
-            return users; 
-        }
-
         [HttpPost]
         public async Task<ActionResult<User>> CreateUser([FromForm] User user, [FromForm] IFormFile? photo  , bool send = false)
         {

@@ -10,40 +10,27 @@ namespace MesureDisciplinaire.Entities
     {
         // just for now
         [Key, MaxLength(15)]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public string Id { get; set; }
+        public string CIN { get; set; }
+        public string? First_Name { get; set; }
+        public  string? Last_Name { get; set; }
+        public string? Email { get; set; } = null;
+        public string? Password { get; set; } = null;
 
-
-        public string? CIN { get; set; }
-        public string First_Name {  get; set; }
-        public string Last_Name {  get; set; }
-        
-        public string? Address { get; set; }
-        public string? Email { get; set; }
-        public string? Password { get; set; }
-
-        public DateTime? Hiring_Date { get; set; } = DateTime.UtcNow;
-        public string? Gender { get; set; }
-        public string? Tel { get; set; }
-        public string? Status { get; set; }
-        public string? Contract_Type { get; set; } = null;
-        public string? Position { get; set; }
-        public string? Local_Job_Title { get; set; }
-        public string? Site_Code { get; set; }
-        public string? Site { get; set; }
-        public string? Department { get; set; }
-        public string? Business_Unit { get; set; }
-        public string? Segment  { get; set; }
         public string Account_Status { get; set; } = "Active"; 
 
-        [ForeignKey("Supervisor")]
-        public string? SupervisorId { get; set; } = null;
-        public virtual Employee Supervisor { get; set; } 
         public string Role { get; set; } = "guest";
         public bool Deleted { get; set; } = false;
         public string? photo { get; set; } = null;
 
         public DateTime? CreationDate { get; set; } = DateTime.Now;
-
+        [ForeignKey("EmployeeId")]
+        public string? EmployeeId { get; set; }
+        public Employee? Employee { get; set; } = null;
+        [ForeignKey("SupervisorId")]
+        public string? SupervisorId { get; set; }
+        public virtual Employee? Supervisor { get; set; } = null;
         public ICollection<Notification>? Notifications { get; set; } = new List<Notification>();
 
 

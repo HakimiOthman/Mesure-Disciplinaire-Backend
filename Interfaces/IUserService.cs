@@ -7,7 +7,6 @@ namespace MesureDisciplinaire.Interfaces
     {
         public Task<List<User>> getUsers();
         public Task<User?> getUserById(string id);
-        public Task<List<User>> getUsersByBU(string bu);
 
         public Task<User> createUser(User user);
 
