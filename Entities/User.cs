@@ -9,7 +9,7 @@ namespace MesureDisciplinaire.Entities
     public class User
     {
         // just for now
-        [Key, MaxLength(15)]
+        [Key, MaxLength(36)]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public string Id { get; set; }
         public string CIN { get; set; }
@@ -26,7 +26,7 @@ namespace MesureDisciplinaire.Entities
 
         public DateTime? CreationDate { get; set; } = DateTime.Now;
         [ForeignKey("EmployeeId")]
-        public string? EmployeeId { get; set; }
+        public string? EmployeeId { get; set; } 
         public Employee? Employee { get; set; } = null;
         [ForeignKey("SupervisorId")]
         public string? SupervisorId { get; set; }
@@ -36,7 +36,12 @@ namespace MesureDisciplinaire.Entities
 
         public UserAr? userAr { get; set; } = null;
 
-
+        public override string ToString()
+        {
+            return $"Id: {Id}, CIN: {CIN ?? "N/A"}, First Name: {First_Name}, Last Name: {Last_Name}, " +
+                   $"Email: {Email ?? "N/A"}, Account Status: {Account_Status}, Role: {Role}, " +
+                   $"SupervisorId: {SupervisorId ?? "N/A"}, EmployeeId: {EmployeeId ?? "N/A"}";
+        }
         //public override string ToString()
         //{
         //    return $"Id: {Id}, CIN: {CIN ?? "N/A"}, First Name: {First_Name}, Last Name: {Last_Name}, " +

@@ -25,7 +25,7 @@ namespace MesureDisciplinaire.Entities
         public string RequesterId { get; set; }
         public virtual User? Requester { get; set; }
 
-        //[ForeignKey("Employee")]
+        [ForeignKey("LastValidator")]
         public string? LastValidatorId { get; set; } = null ; // who's gonna vaidate it currently, by default it might be the requester just to keep  tracking and knowing who's gonna validate it now 
         public virtual User? LastValidator {  get; set; }
         public string? Attachments { get; set; }

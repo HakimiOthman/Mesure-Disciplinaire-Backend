@@ -30,6 +30,7 @@ namespace MesureDisciplinaire.Models
             public bool WithAccount { get; set; } = false;
             public bool? Deleted { get; set; } = false; // Indicates if the employee is deleted
             public DateTime? CreationDate { get; set; } = DateTime.Now;
+            public DateTime? Updated_At{ get; set; } = DateTime.Now;
 
 
     }

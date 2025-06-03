@@ -8,6 +8,8 @@ using Microsoft.EntityFrameworkCore;
 using System.ComponentModel;
 using System.Security.Cryptography;
 using Newtonsoft.Json;
+using Humanizer;
+using MesureDisciplinaire.DTOs;
 
 namespace MesureDisciplinaire.Services
 {
@@ -23,6 +25,7 @@ namespace MesureDisciplinaire.Services
         private static readonly HashAlgorithmName _hashAlgorithm = HashAlgorithmName.SHA256;
         private const char delimiter = ';';
         private readonly IUserService _userService;
+        private readonly IEmployeeService _employeeService;
 
         public EmployeeService(IMapper mapper, DataDbContext dataDbContext, IUserService userService)
         {
@@ -43,10 +46,17 @@ namespace MesureDisciplinaire.Services
 
         public async Task<Employee?> getEmployeeById(string id)
         {
-        // Assuming _context is your DbContext
-        return await _dataDbContext.Employees
-                             .Include(e => e.Supervisor)  // Include supervisor
-                             .FirstOrDefaultAsync(e => e.Id == id && e.Deleted == false);
+            // Assuming _context is your DbContext
+            return await _dataDbContext.Employees
+                                 .Include(e => e.Supervisor)  // Include supervisor
+                                 .FirstOrDefaultAsync(e => e.Id == id && e.Deleted == false);
+        }
+        public async Task<User?> getEmployeeAccountById(string id)
+        {
+            // Assuming _context is your DbContext
+            return await _dataDbContext.Users
+                             .Include(u => u.Employee)  // Include employee
+                             .FirstOrDefaultAsync(u => u.EmployeeId == id && u.Deleted == false);
         }
 
         public async Task<IEnumerable<Employee>> GetEmployeesWithoutAccountsAsync()
@@ -96,6 +106,131 @@ namespace MesureDisciplinaire.Services
             }
 
         }
+
+        public async Task<Employee> updateFullEmployee(AddEmployeeWithAccountDto dto)
+        {
+            Console.WriteLine("befor transtaction");
+            using var transaction = await _dataDbContext.Database.BeginTransactionAsync();
+            Console.WriteLine("after transtaction");
+            try
+            {
+                //                using var transaction = await _dataDbContext.Database.BeginTransactionAsync();
+                //                Console.WriteLine("after transtaction");
+                // your code
+                Console.WriteLine($"Employee ID: {dto.employeeData.Id}");
+                _dataDbContext.Employees.Update(dto.employeeData);
+
+
+                //var existingEmployee = await _employeeService.getEmployeeById(dto.employeeData.Id);
+                //Console.WriteLine(existingEmployee != null ? "Employee found" : "Employee not found");  
+                //Console.WriteLine(existingEmployee.Id);
+                //Console.WriteLine(existingEmployee.ToString());
+                //existingEmployee.Cin = dto.employeeData.Cin ?? string.Empty;
+                //existingEmployee.Id = dto.employeeData.Id ?? string.Empty;
+                //existingEmployee.Cin = dto.employeeData.Cin ?? string.Empty;
+                //existingEmployee.Gender = dto.employeeData.Gender ?? string.Empty;
+                //existingEmployee.Last_Name = dto.employeeData.Last_Name ?? string.Empty;
+                //existingEmployee.First_Name = dto.employeeData.First_Name ?? string.Empty;
+                //existingEmployee.Birth_Date = dto.employeeData.Birth_Date ?? DateTime.Now;
+                //existingEmployee.Address = dto.employeeData.Address ?? string.Empty;
+                //existingEmployee.Tel = dto.employeeData.Tel ?? string.Empty;
+                //existingEmployee.Position = dto.employeeData.Position ?? string.Empty;
+                //existingEmployee.Site = dto.employeeData.Site ?? string.Empty;
+                //existingEmployee.Department = dto.employeeData.Department ?? string.Empty;
+                //existingEmployee.Business_Unit = dto.employeeData.Business_Unit ?? string.Empty;
+                //existingEmployee.Segment = dto.employeeData.Segment ?? string.Empty;
+                //existingEmployee.Local_Job_Title = dto.employeeData.Local_Job_Title ?? string.Empty;
+                //existingEmployee.Hiring_Date = dto.employeeData.Hiring_Date ?? DateTime.Now;
+                //existingEmployee.Email = dto.employeeData.WithAccount && dto.userData != null ?
+                //                       dto.userData.Email : dto.employeeData.Email ?? string.Empty;
+                //existingEmployee.Status = dto.employeeData.Status ?? string.Empty;
+                //existingEmployee.SupervisorId = dto.employeeData.SupervisorId ?? string.Empty;
+                //existingEmployee.WithAccount = dto.employeeData.WithAccount;
+                //existingEmployee.Deleted = dto.employeeData.Deleted ?? false;
+                //existingEmployee = _mapper.Map<Entities.Employee>(dto.employeeData);
+                //var existingUser = await _dataDbContext.Users
+                //    .FirstOrDefaultAsync(u => u.EmployeeId == dto.employeeData.Id);
+                //_dataDbContext.Employees.Update(existingEmployee);  
+                //existingUser.CIN = dto.userData.CIN ?? string.Empty;
+                //existingUser.Last_Name = dto.userData.Last_Name ?? string.Empty;
+                //existingUser.First_Name = dto.userData.First_Name ?? string.Empty;
+                //existingUser.Email = dto.userData.Email ?? string.Empty;
+                //existingUser.Password = hashPassword(dto.userData.Password) ?? string.Empty;
+                //existingUser.EmployeeId = dto.userData.EmployeeId;
+                ////Employee = dto.userData.Employee,
+                //existingUser.SupervisorId = dto.userData.SupervisorId;
+                ////Supervisor = dto.userData.Supervisor,
+                //existingUser.Account_Status = dto.userData.Account_Status ?? string.Empty;
+                //existingUser.Role = dto.userData.Role ?? string.Empty;
+                //existingUser.Deleted = false;
+                //existingUser.CreationDate = DateTime.Now;
+                //existingEmployee = _mapper.Map<Entities.Employee>(dto.userData);
+                var user = await _dataDbContext.Users
+                    .FirstOrDefaultAsync(u => u.EmployeeId == dto.employeeData.Id);
+                Console.WriteLine($"User found: {user != null}");
+                Console.WriteLine($"User ID: {user?.Id}");
+                if (user == null && dto.userData != null)
+                {
+                    dto.userData.EmployeeId = dto.employeeData.Id;
+                    dto.userData.Deleted = false;
+                    dto.userData.Account_Status = "Active";
+                    dto.userData.CreationDate = DateTime.Now;
+
+                    await _dataDbContext.Users.AddAsync(dto.userData);
+                }
+                else if (user != null && dto.userData != null)
+                {
+                    user.CIN = dto.userData.CIN ?? string.Empty;
+                    user.Last_Name = dto.userData.Last_Name ?? string.Empty;
+                    user.First_Name = dto.userData.First_Name ?? string.Empty;
+                    user.Email = dto.userData.Email ?? string.Empty;
+                    user.Password = hashPassword(dto.userData.Password) ?? string.Empty;
+                    user.SupervisorId = dto.userData.SupervisorId;
+                    user.Account_Status = "Active";
+                    user.Role = dto.userData.Role ?? string.Empty;
+                    user.Deleted = false;
+                    user.CreationDate = DateTime.Now;
+                    Console.WriteLine(user.ToString());
+                    _dataDbContext.Users.Update(user);
+                }
+                int affectedRows = await _dataDbContext.SaveChangesAsync();
+
+                if (affectedRows == 0)
+                {
+                    await transaction.RollbackAsync();
+                    throw new Exception("No changes were made to the database.");
+                }
+
+                await transaction.CommitAsync();
+                Console.WriteLine("After transaction commit");
+
+                return dto.employeeData;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Exception: {ex.Message}");
+                await transaction.RollbackAsync();
+                throw;
+            }
+
+
+        }
+        public async Task<bool> AddMultipleEmployeesAsync(List<Entities.Employee> employees)
+        {
+            try
+            {
+                foreach (var emp in employees)
+                {
+                    _dataDbContext.Employees.Add(emp);
+                }
+                await _dataDbContext.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
         //public async Task<string> addEmployeeAccount(User user)
         //{
         //    try
@@ -134,6 +269,7 @@ namespace MesureDisciplinaire.Services
         }
         public async Task DeleteEmployee(string id)
         {
+            // Find the employee
             var employee = await _dataDbContext.Employees.FindAsync(id);
 
             if (employee == null)
@@ -141,36 +277,64 @@ namespace MesureDisciplinaire.Services
                 throw new ArgumentException("Employee not found");
             }
 
-            // Set SupervisorId = null for all employees supervised by this employee
-            var subordinates = _dataDbContext.Employees.Where(u => u.SupervisorId == id);
-            await foreach (var item in subordinates.AsAsyncEnumerable())
+            // Set SupervisorId = null for all subordinates
+            var subordinates = _dataDbContext.Employees.Where(e => e.SupervisorId == id);
+            await foreach (var subordinate in subordinates.AsAsyncEnumerable())
             {
-                item.SupervisorId = null;
+                subordinate.SupervisorId = null;
+                _dataDbContext.Employees.Update(subordinate); // optional, EF may track this automatically
             }
-            //await _userService.DeleteEmployeeAccount(id);
 
-            _dataDbContext.Employees.Remove(employee);
+            // Soft delete the employee
+            employee.Deleted = true;
+            _dataDbContext.Employees.Update(employee);
+
+            // Soft delete the user account if exists
+            var user = await _dataDbContext.Users.FirstOrDefaultAsync(u => u.EmployeeId == id);
+            if (user != null)
+            {
+                Console.WriteLine("User found for deletion: " + user.Id);
+                user.Deleted = true;
+                _dataDbContext.Users.Update(user);
+            }
+
             await _dataDbContext.SaveChangesAsync();
         }
+
+
 
         public async Task RemoveEmployee(string id)
         {
             var employee = await _dataDbContext.Employees.FindAsync(id);
+
             if (employee == null)
             {
-                throw new ArgumentException("User not found");
+                throw new ArgumentException("Employee not found");
             }
+
+            // Nullify SupervisorId for subordinates
+            var subordinates = _dataDbContext.Employees.Where(e => e.SupervisorId == id);
+            await foreach (var subordinate in subordinates.AsAsyncEnumerable())
+            {
+                subordinate.SupervisorId = null;
+            }
+
+            // Soft delete employee
             employee.Deleted = true;
             _dataDbContext.Employees.Update(employee);
-            // Maybe w'll need supervisor info
-            ////update the supervisor value in users included
-            foreach (var item in _dataDbContext.Employees.Where(u => u.SupervisorId == id))
-            {
-                item.SupervisorId = null;
-            }
-            await _dataDbContext.SaveChangesAsync();
 
+            // Delete user account
+            var user = await _dataDbContext.Users
+                .FirstOrDefaultAsync(u => u.EmployeeId == id);
+
+            if (user != null)
+            {
+                _dataDbContext.Users.Remove(user); // Or soft-delete
+            }
+
+            await _dataDbContext.SaveChangesAsync();
         }
+
         public async Task<string> UpdateEmployee(string id, Employee employee)
         {
             try
@@ -201,8 +365,16 @@ namespace MesureDisciplinaire.Services
                 existingEmployee.SupervisorId = employee.SupervisorId;
                 existingEmployee.Status = employee.Status;
                 existingEmployee.Birth_Date = employee.Birth_Date;
-                existingEmployee.Deleted = false;
-
+                existingEmployee.Deleted = employee.Deleted;
+                existingEmployee.WithAccount = employee.WithAccount;
+                var user = await _dataDbContext.Users
+                    .FirstOrDefaultAsync(u => u.EmployeeId == id);
+                if (user != null)
+                {
+                    user.Account_Status = "Inactive";
+                    _dataDbContext.Users.Update(user);
+                    await _dataDbContext.SaveChangesAsync();
+                }
                 int affectedRows = await _dataDbContext.SaveChangesAsync();
                 return affectedRows > 0 ? "Success" : "No changes made";
             }
@@ -216,22 +388,7 @@ namespace MesureDisciplinaire.Services
 
 
 
-        public async Task<bool> AddMultipleEmployeesAsync(List<Entities.Employee> employees)
-        {
-            try
-            {
-                foreach (var emp in employees)
-                {
-                    _dataDbContext.Employees.Add(emp);
-                }
-                await _dataDbContext.SaveChangesAsync();
-                return true;
-            }
-            catch (Exception)
-            {
-                return false;
-            }
-        }
+
 
         public async Task<List<Entities.Employee>> getEmployeesByBU(string bu)
         {
@@ -252,16 +409,17 @@ namespace MesureDisciplinaire.Services
                 _dataDbContext.UserArs.Add(userAr);
                 await _dataDbContext.SaveChangesAsync();
                 return userAr;
-            }catch( Exception ex)
-            {
-                return null; 
             }
-           
+            catch (Exception ex)
+            {
+                return null;
+            }
+
 
         }
-        public async Task<UserAr> GetUserArs( string userId)
+        public async Task<UserAr> GetUserArs(string userId)
         {
-            return await _dataDbContext.UserArs.FirstOrDefaultAsync( u => u.Id == userId);
+            return await _dataDbContext.UserArs.FirstOrDefaultAsync(u => u.Id == userId);
         }
 
         public async Task<object> GetDocumentParams(int sanctionId)
@@ -271,27 +429,27 @@ namespace MesureDisciplinaire.Services
                 .Where(sr => sr.Id == sanctionId)
                 .Select(sr => new
                 {
-                    sr.Fault.Title ,
-                     sr.Fault.TitleAr,
-                     sr.Request_Date,
-                     sr.Employee.Id,
-                     sr.Employee.Cin,
-                                    }).FirstOrDefaultAsync();
+                    sr.Fault.Title,
+                    sr.Fault.TitleAr,
+                    sr.Request_Date,
+                    sr.Employee.Id,
+                    sr.Employee.Cin,
+                }).FirstOrDefaultAsync();
 
 
 
             return res;
         }
 
-        public async Task<EmployeeDetailsStatistics> GetEmployeeWithStatistics( string userId)
+        public async Task<EmployeeDetailsStatistics> GetEmployeeWithStatistics(string userId)
         {
-            EmployeeDetailsStatistics eds =  _mapper.Map<EmployeeDetailsStatistics>( await _dataDbContext.Users.FirstOrDefaultAsync( u => u.Id == userId));
-            int faultsNum = await _dataDbContext.SanctionRequests.CountAsync(sr => sr.EmployeeId == userId && sr.validate == true ); // all sanctions that have been validated by the HR herself and belong to this employee
-            int requestsNum = await _dataDbContext.SanctionRequests.CountAsync(sr => sr.EmployeeId == userId ); // all sanctions that belong to this employee
+            EmployeeDetailsStatistics eds = _mapper.Map<EmployeeDetailsStatistics>(await _dataDbContext.Users.FirstOrDefaultAsync(u => u.Id == userId));
+            int faultsNum = await _dataDbContext.SanctionRequests.CountAsync(sr => sr.EmployeeId == userId && sr.validate == true); // all sanctions that have been validated by the HR herself and belong to this employee
+            int requestsNum = await _dataDbContext.SanctionRequests.CountAsync(sr => sr.EmployeeId == userId); // all sanctions that belong to this employee
             eds.faultsNumber = faultsNum;
             eds.requestsNumber = requestsNum;
-                
-            return eds; 
+
+            return eds;
         }
     }
 }

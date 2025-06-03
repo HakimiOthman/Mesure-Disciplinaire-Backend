@@ -15,6 +15,9 @@ using Newtonsoft.Json;
 using System.Text.Json;
 using System.Security.Cryptography;
 using System.Data;
+using Humanizer;
+using System.Net;
+using System.Security.Policy;
 
 namespace MesureDisciplinaire.Controllers
 {
@@ -51,6 +54,7 @@ namespace MesureDisciplinaire.Controllers
 
             return Ok(result);
         }
+
         [HttpGet("{id}")]
         public async Task<ActionResult<Employee>> getEmployeeById(string id)
         {
@@ -60,6 +64,17 @@ namespace MesureDisciplinaire.Controllers
                 return NotFound();
             }
             return Ok(employee);
+
+        }
+        [HttpGet("getEmployeeAccountById/{id}")]
+        public async Task<ActionResult<User>> getEmployeeAccountById(string id)
+        {
+            var user = await _employeeService.getEmployeeAccountById(id);
+            if (user == null)
+            {
+                return NotFound();
+            }
+            return user;
 
         }
         [HttpDelete("{id}")]
@@ -89,7 +104,7 @@ namespace MesureDisciplinaire.Controllers
         {
             try
             {
-                
+
                 if (id != employee.Id)
                     return BadRequest("ID mismatch");
                 employee.SupervisorId = employee.Supervisor.Id;
@@ -109,6 +124,18 @@ namespace MesureDisciplinaire.Controllers
                 Console.WriteLine("=============> exception " + ex.Message);
                 return BadRequest("Invalid request format");
             }
+        }
+        [HttpPut("updateFullEmployee")]
+        public async Task<ActionResult> updateFullEmployee([FromBody] AddEmployeeWithAccountDto dto)
+        {
+
+            var emp = await _employeeService.updateFullEmployee(dto);
+            if (emp == null)
+            {
+                return NotFound(new { message = "Employee not found" });
+            }
+            return Ok(new { message = "Employee and account updated successfully" });
+
         }
 
 
@@ -180,37 +207,37 @@ namespace MesureDisciplinaire.Controllers
         [HttpPost("addFullEmployee")]
         public async Task<ActionResult> AddFullEmployee([FromBody] AddEmployeeWithAccountDto dto)
         {
-                    Console.WriteLine("befor transtaction");
-            
-                try
+            Console.WriteLine("befor transtaction");
+
+            try
+            {
+                //                using var transaction = await _dataDbContext.Database.BeginTransactionAsync();
+                //                Console.WriteLine("after transtaction");
+                // your code
+                var employee = new Employee
                 {
-                    //                using var transaction = await _dataDbContext.Database.BeginTransactionAsync();
-                    //                Console.WriteLine("after transtaction");
-                    // your code
-                    var employee = new Employee
-                    {
-                        Id = dto.employeeData.Id ?? string.Empty,
-                        Cin = dto.employeeData.Cin ?? string.Empty,
-                        Gender = dto.employeeData.Gender ?? string.Empty,
-                        Last_Name = dto.employeeData.Last_Name ?? string.Empty,
-                        First_Name = dto.employeeData.First_Name ?? string.Empty,
-                        Birth_Date = dto.employeeData.Birth_Date ?? DateTime.Now,
-                        Address = dto.employeeData.Address ?? string.Empty,
-                        Tel = dto.employeeData.Tel ?? string.Empty,
-                        Position = dto.employeeData.Position ?? string.Empty,
-                        Site = dto.employeeData.Site ?? string.Empty,
-                        Department = dto.employeeData.Department ?? string.Empty,
-                        Business_Unit = dto.employeeData.Business_Unit ?? string.Empty,
-                        Segment = dto.employeeData.Segment ?? string.Empty,
-                        Local_Job_Title = dto.employeeData.Local_Job_Title ?? string.Empty,
-                        Hiring_Date = dto.employeeData.Hiring_Date ?? DateTime.Now,
-                        Email = dto.employeeData.WithAccount && dto.userData != null ?
-                                       dto.userData.Email : dto.employeeData.Email ?? string.Empty,
-                        Status = dto.employeeData.Status ?? string.Empty,
-                        SupervisorId = dto.employeeData.SupervisorId ?? string.Empty,
-                        WithAccount = dto.employeeData.WithAccount,
-                        Deleted = false
-                    };
+                    Id = dto.employeeData.Id ?? string.Empty,
+                    Cin = dto.employeeData.Cin ?? string.Empty,
+                    Gender = dto.employeeData.Gender ?? string.Empty,
+                    Last_Name = dto.employeeData.Last_Name ?? string.Empty,
+                    First_Name = dto.employeeData.First_Name ?? string.Empty,
+                    Birth_Date = dto.employeeData.Birth_Date ?? DateTime.Now,
+                    Address = dto.employeeData.Address ?? string.Empty,
+                    Tel = dto.employeeData.Tel ?? string.Empty,
+                    Position = dto.employeeData.Position ?? string.Empty,
+                    Site = dto.employeeData.Site ?? string.Empty,
+                    Department = dto.employeeData.Department ?? string.Empty,
+                    Business_Unit = dto.employeeData.Business_Unit ?? string.Empty,
+                    Segment = dto.employeeData.Segment ?? string.Empty,
+                    Local_Job_Title = dto.employeeData.Local_Job_Title ?? string.Empty,
+                    Hiring_Date = dto.employeeData.Hiring_Date ?? DateTime.Now,
+                    Email = dto.employeeData.WithAccount && dto.userData != null ?
+                                   dto.userData.Email : dto.employeeData.Email ?? string.Empty,
+                    Status = dto.employeeData.Status ?? string.Empty,
+                    SupervisorId = dto.employeeData.SupervisorId ?? string.Empty,
+                    WithAccount = dto.employeeData.WithAccount,
+                    Deleted = false
+                };
                 var user = new User
                 {
                     CIN = dto.userData.CIN ?? string.Empty,
@@ -227,7 +254,7 @@ namespace MesureDisciplinaire.Controllers
                     Deleted = false,
                     CreationDate = DateTime.Now
                 };
-                var createdEmployee = await _employeeService.createEmployeeAccount(employee, user); 
+                var createdEmployee = await _employeeService.createEmployeeAccount(employee, user);
                 // Create employee
                 if (createdEmployee != null)
                 {
@@ -239,139 +266,15 @@ namespace MesureDisciplinaire.Controllers
 
             }
             catch
-                {
-                    throw;
-                }
-                Console.WriteLine("after transtaction");
-            
+            {
+                throw;
+            }
+            Console.WriteLine("after transtaction");
+
             return Ok();
-            //        try
-            //        {
-            //            Console.WriteLine("DTO Received: " + System.Text.Json.JsonSerializer.Serialize(dto));
-            //            Console.WriteLine("DTO ;,sfj: " +  dto.employeeData.Id);
-            //            using (IDbTransaction tran = conn.BeginTransaction())
-            //            {
-            //                try
-            //                {
-            //                    // your code
-            //                    tran.Commit();
-            //                }
-            //                catch
-            //                {
-            //                    tran.Rollback();
-            //                    throw;
-            //                }
-            //            }
-            //            // Add null checks
-            //            if (dto == null)
-            //            {
-            //                return BadRequest(new { error = "DTO is null" });
-            //            }
 
-            //            if (dto.employeeData == null)
-            //            {
-            //                return BadRequest(new { error = "Employee data is required" });
-            //            }
-
-            //                Console.WriteLine("befor transtaction" );
-            //                using var transaction = await _dataDbContext.Database.BeginTransactionAsync();
-            //                Console.WriteLine("after transtaction");
-            //                // Create employee entity with null checks
-            //                var employee = new Employee
-            //                {
-            //                    Id = dto.employeeData.Id ?? string.Empty,
-            //                    Cin = dto.employeeData.Cin ?? string.Empty,
-            //                    Gender = dto.employeeData.Gender ?? string.Empty,
-            //                    Last_Name = dto.employeeData.Last_Name ?? string.Empty,
-            //                    First_Name = dto.employeeData.First_Name ?? string.Empty,
-            //                    Birth_Date = dto.employeeData.Birth_Date ?? DateTime.Now,
-            //                    Address = dto.employeeData.Address ?? string.Empty,
-            //                    Tel = dto.employeeData.Tel ?? string.Empty,
-            //                    Position = dto.employeeData.Position ?? string.Empty,
-            //                    Site = dto.employeeData.Site ?? string.Empty,
-            //                    Department = dto.employeeData.Department ?? string.Empty,
-            //                    Business_Unit = dto.employeeData.Business_Unit ?? string.Empty,
-            //                    Segment = dto.employeeData.Segment ?? string.Empty,
-            //                    Local_Job_Title = dto.employeeData.Local_Job_Title ?? string.Empty,
-            //                    Hiring_Date = dto.employeeData.Hiring_Date ?? DateTime.Now,
-            //                    Email = dto.employeeData.WithAccount && dto.userData != null ?
-            //                           dto.userData.Email : dto.employeeData.Email ?? string.Empty,
-            //                    Status = dto.employeeData.Status ?? string.Empty,
-            //                    SupervisorId = dto.employeeData.SupervisorId ?? string.Empty,
-            //                    WithAccount = dto.employeeData.WithAccount,
-            //                    Deleted = false
-            //                };
-
-            //                // Create employee
-            //                var createdEmployee = await _employeeService.createEmployee(employee);
-            //                //if (createdEmployee == null)
-            //                //{
-            //                //    await transaction.RollbackAsync();
-            //                //    return BadRequest(new { error = "Failed to create employee" });
-            //                //}
-
-            //                //// Create user account if WithAccount is true
-            //                //if (dto.employeeData.WithAccount && dto.userData != null)
-            //                //{
-            //                //    // Validate user data
-            //                //    if (string.IsNullOrEmpty(dto.userData.Email) || string.IsNullOrEmpty(dto.userData.Password))
-            //                //    {
-            //                //        await transaction.RollbackAsync();
-            //                //        return BadRequest(new { error = "Email and password are required for account creation" });
-            //                //    }
-
-            //                //    var user = new User
-            //                //    {
-            //                //        Id = dto.employeeData.Id ?? string.Empty, // Same ID as employee
-            //                //        CIN = dto.employeeData.Cin ?? string.Empty,
-            //                //        First_Name = dto.employeeData.First_Name ?? string.Empty,
-            //                //        Last_Name = dto.employeeData.Last_Name ?? string.Empty,
-            //                //        Address = dto.employeeData.Address ?? string.Empty,
-            //                //        Email = dto.userData.Email ?? string.Empty,
-            //                //        Password = hashPassword(dto.userData.Password ?? string.Empty),
-            //                //        Hiring_Date = dto.employeeData.Hiring_Date ?? DateTime.Now,
-            //                //        Gender = dto.employeeData.Gender ?? string.Empty,
-            //                //        Tel = dto.employeeData.Tel ?? string.Empty,
-            //                //        Status = dto.employeeData.Status ?? string.Empty,
-            //                //        Position = dto.employeeData.Position ?? string.Empty,
-            //                //        Local_Job_Title = dto.employeeData.Local_Job_Title ?? string.Empty,
-            //                //        Site = dto.employeeData.Site ?? string.Empty,
-            //                //        Department = dto.employeeData.Department ?? string.Empty,
-            //                //        Business_Unit = dto.employeeData.Business_Unit ?? string.Empty,
-            //                //        Segment = dto.employeeData.Segment ?? string.Empty,
-            //                //        Account_Status = dto.userData.Account_Status ?? string.Empty,
-            //                //        SupervisorId = dto.userData.SupervisorId ?? dto.employeeData.SupervisorId ?? string.Empty,
-            //                //        Role = dto.userData.Role ?? string.Empty,
-            //                //        Deleted = false,
-            //                //        CreationDate = DateTime.Now
-            //                //    };
-
-            //                //    var createdUser = await _userService.createUser(user);
-            //                //    if (createdUser == null)
-            //                //    {
-            //                //        await transaction.RollbackAsync();
-            //                //        return BadRequest(new { error = "User account already exists or failed to create" });
-            //                //    }
-            //                //}
-
-            //                // Commit transaction
-            //                //await transaction.CommitAsync();
-            //                return Ok(new { message = "Employee and account created successfully" });
-
-            //        }
-            //        catch (Exception ex)
-            //        {
-            //             //await transaction.RollbackAsync();
-            //    Console.WriteLine($"Transaction error: {ex.Message}");
-            //                Console.WriteLine($"Stack trace: {ex.StackTrace}");
-            //                return StatusCode(500, new { error = "Transaction failed: " + ex.Message
-            //});
-            //            Console.WriteLine($"General error: {ex.Message}");
-            //            Console.WriteLine($"Stack trace: {ex.StackTrace}");
-            //            return StatusCode(500, new { error = "An error occurred: " + ex.Message });
-            //        }
         }
-        
+
         private string hashPassword(string password)
         {
             // create salt
@@ -417,12 +320,12 @@ namespace MesureDisciplinaire.Controllers
         //}
 
         [HttpGet("GetEmployeeWithStatistics")]
-        public async Task<IActionResult> GetEmployeeWithStatistics( string userId)
+        public async Task<IActionResult> GetEmployeeWithStatistics(string userId)
         {
             var employee = await _employeeService.GetEmployeeWithStatistics(userId);
-            if (employee == null )
+            if (employee == null)
             {
-                return NotFound(); 
+                return NotFound();
             }
             return Ok(employee);
         }
@@ -438,6 +341,7 @@ namespace MesureDisciplinaire.Controllers
             await _employeeService.AddMultipleEmployeesAsync(employees);
             return Ok(true);
         }
+
 
 
 

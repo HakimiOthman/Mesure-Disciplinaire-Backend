@@ -1,4 +1,5 @@
-﻿using MesureDisciplinaire.Entities;
+﻿using MesureDisciplinaire.DTOs;
+using MesureDisciplinaire.Entities;
 using MesureDisciplinaire.Models;
 using MesureDisciplinaire.Services;
 
@@ -11,10 +12,14 @@ namespace MesureDisciplinaire.Interfaces
 
         //public Task<IEnumerable<Entities.Employee>> GetEmployeesWithoutAccountsAsync();
         public Task<string> UpdateEmployee(string id,Employee employee);
+        public Task<User?> getEmployeeAccountById(string id);
+        public Task<Employee> updateFullEmployee(AddEmployeeWithAccountDto dto);
+
+        public Task<bool> AddMultipleEmployeesAsync(List<Entities.Employee> employees);
+
         public Task RemoveEmployee(string id);
         //public Task<string> UpdateEmployeeAccount(string id, dynamic employee);
         //public Task<string> UpdateEmployee(string id, Entities.Employee employee);
-        Task<bool> AddMultipleEmployeesAsync(List<Employee> employees);
         public Task<Employee> createEmployee(Employee employee);
         public Task<Employee?> getEmployeeById(string id);
         public Task<List<Employee?>> GetEmployees();

@@ -63,7 +63,7 @@ namespace MesureDisciplinaire.Services
                     {
                         var requestStatus = new RequestStatuses
                         {
-                            SanctionId = request.Id,
+                            //SanctionId = request.Id,
                             ValidatorId = request.LastValidatorId,
                             Date = DateTime.Now,
                         };

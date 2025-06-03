@@ -49,45 +49,49 @@ namespace MesureDisciplinaire.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<User>> CreateUser([FromForm] User user, [FromForm] IFormFile? photo  , bool send = false)
+        public async Task<ActionResult<User>> CreateUser([FromBody] User user)
         {
             
             string password = user.Password;
+            Console.WriteLine("User :", user.ToString());   
+            //if (photo != null && photo.Length > 0)
+            //{
+            //    var uploadsFolderPath = Path.Combine(_env.WebRootPath, "Profiles");
 
-            if (photo != null && photo.Length > 0)
-            {
-                var uploadsFolderPath = Path.Combine(_env.WebRootPath, "Profiles");
+            //    Directory.CreateDirectory(uploadsFolderPath);
 
-                Directory.CreateDirectory(uploadsFolderPath);
+            //    var uniqueFileName = Path.GetRandomFileName();
+            //    var fileExtension = Path.GetExtension(photo.FileName);
+            //    var filePath = Path.Combine(uploadsFolderPath, uniqueFileName + fileExtension);
 
-                var uniqueFileName = Path.GetRandomFileName();
-                var fileExtension = Path.GetExtension(photo.FileName);
-                var filePath = Path.Combine(uploadsFolderPath, uniqueFileName + fileExtension);
+            //    using (var stream = new FileStream(filePath, FileMode.Create))
+            //    {
+            //        await photo.CopyToAsync(stream);
+            //    }
 
-                using (var stream = new FileStream(filePath, FileMode.Create))
-                {
-                    await photo.CopyToAsync(stream);
-                }
+            //    user.photo = Path.Combine("Profiles", uniqueFileName + fileExtension);
 
-                user.photo = Path.Combine("Profiles", uniqueFileName + fileExtension);
-
-            }
+            //}
             if (user.Password != null)
                 user.Password = _authService.hashPassword(user.Password);
+
+            // Generate the string ID manually using a GUID
+            if (string.IsNullOrEmpty(user.Id))
+            {
+                user.Id = Guid.NewGuid().ToString(); // 36 characters
+            }
+
+
             var userx = await _userService.createUser(user);
             if (userx == null)
             {
-                return BadRequest("User is already existed");
+                return BadRequest("User already exists");
             }
 
-            if (send)
-            {
-                sendEmail(user , password);
-            }
-
-            return Ok(new { Message = "Created Successfully" });
-
+            return Ok(new { Message = "Created Successfully", UserId = user.Id });
         }
+
+        
 
         [HttpPost("createOrUpdate")]
         public async Task<ActionResult<User>> CreateOrUpdateUser(User user, bool send = false)
@@ -221,6 +225,7 @@ namespace MesureDisciplinaire.Controllers
                 //    Role = role,
                 //    Send = send
                 //};
+                Console.WriteLine("=========> data : " + data);
                 String response = await _userService.UpdateUserAccount(id, data);
                 if (response == "NoContent")
                 {
