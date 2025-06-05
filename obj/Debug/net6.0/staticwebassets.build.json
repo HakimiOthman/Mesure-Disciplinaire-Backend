@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "7m6duZlloEJ1MzJfgBS/Jxzyz4xUjCFJi4cVAqxAyGw=",
+  "Hash": "pqbvySivUVpJ5gyLbRNl4RM897WN5L2+PzgzB8JFnJY=",
   "Source": "MesureDisciplinaire",
   "BasePath": "_content/MesureDisciplinaire",
   "Mode": "Default",
@@ -101,6 +101,27 @@
       "OriginalItemSpec": "wwwroot\\Attachments\\exmhe5u1.zeq.jpg"
     },
     {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\hp1hp2ps.pvc.xlsx",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Attachments/hp1hp2ps.pvc#[.{fingerprint}]?.xlsx",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "a67zgnyand",
+      "Integrity": "7oTe5I5Iym/GkYzdmF3qBfZBEDs0GrUxkM9PY2DNgOg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Attachments\\hp1hp2ps.pvc.xlsx"
+    },
+    {
       "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\j1othm5i.hrp.pdf",
       "SourceId": "MesureDisciplinaire",
       "SourceType": "Discovered",
@@ -141,6 +162,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\Attachments\\jgirxftf.jsc.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\utwcs1wj.u5j.xlsx",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Attachments/utwcs1wj.u5j#[.{fingerprint}]?.xlsx",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "a67zgnyand",
+      "Integrity": "7oTe5I5Iym/GkYzdmF3qBfZBEDs0GrUxkM9PY2DNgOg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Attachments\\utwcs1wj.u5j.xlsx"
     },
     {
       "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE12345-ep-13-7-2024.pdf",
@@ -977,6 +1019,88 @@
       ]
     },
     {
+      "Route": "Attachments/hp1hp2ps.pvc.a67zgnyand.xlsx",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\hp1hp2ps.pvc.xlsx",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "9582"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7oTe5I5Iym/GkYzdmF3qBfZBEDs0GrUxkM9PY2DNgOg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 04 Jun 2025 10:55:14 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "a67zgnyand"
+        },
+        {
+          "Name": "label",
+          "Value": "Attachments/hp1hp2ps.pvc.xlsx"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-7oTe5I5Iym/GkYzdmF3qBfZBEDs0GrUxkM9PY2DNgOg="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/hp1hp2ps.pvc.xlsx",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\hp1hp2ps.pvc.xlsx",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "9582"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7oTe5I5Iym/GkYzdmF3qBfZBEDs0GrUxkM9PY2DNgOg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 04 Jun 2025 10:55:14 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-7oTe5I5Iym/GkYzdmF3qBfZBEDs0GrUxkM9PY2DNgOg="
+        }
+      ]
+    },
+    {
       "Route": "Attachments/j1othm5i.hrp.5g5jkzaian.pdf",
       "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\j1othm5i.hrp.pdf",
       "Selectors": [],
@@ -1137,6 +1261,88 @@
         {
           "Name": "integrity",
           "Value": "sha256-RdZrBgg9puM2HQy2h/jTs32NSFPu/sHpefpV4BZ3SPk="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/utwcs1wj.u5j.a67zgnyand.xlsx",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\utwcs1wj.u5j.xlsx",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "9582"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7oTe5I5Iym/GkYzdmF3qBfZBEDs0GrUxkM9PY2DNgOg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 04 Jun 2025 10:15:35 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "a67zgnyand"
+        },
+        {
+          "Name": "label",
+          "Value": "Attachments/utwcs1wj.u5j.xlsx"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-7oTe5I5Iym/GkYzdmF3qBfZBEDs0GrUxkM9PY2DNgOg="
+        }
+      ]
+    },
+    {
+      "Route": "Attachments/utwcs1wj.u5j.xlsx",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Attachments\\utwcs1wj.u5j.xlsx",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "9582"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7oTe5I5Iym/GkYzdmF3qBfZBEDs0GrUxkM9PY2DNgOg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 04 Jun 2025 10:15:35 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-7oTe5I5Iym/GkYzdmF3qBfZBEDs0GrUxkM9PY2DNgOg="
         }
       ]
     },

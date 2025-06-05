@@ -6,10 +6,12 @@ namespace MesureDisciplinaire.Interfaces
     public interface ISanctionRequestService
     {
         public Task<IEnumerable<SanctionRequest>> GetSanctions();
+        public Task<bool> UpdateSanctionRequest(int id, SanctionRequestModel model, string? attachments);
+
         public Task<SanctionRequest> GetSanctionRequest(int id);
         public Task<IEnumerable<SanctionRequest>> GetSanctionsByBU(string bu);
 
-        public Task UpdateSanctionRequest(int id, SanctionRequest sanctionRequest);
+        //public Task UpdateSanctionRequest(int id, SanctionRequest sanctionRequest);
 
         public Task<int> AddSanctionRequest(SanctionRequestModel sanctionRequest, string attachments);
         public Task<object> DeleteSanctionRequest(int id);

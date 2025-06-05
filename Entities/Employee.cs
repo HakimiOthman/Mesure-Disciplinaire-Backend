@@ -8,6 +8,8 @@ namespace MesureDisciplinaire.Entities
 
     public class Employee
     {
+        [Key]
+        [MaxLength(36)]
         public string? Id { get; set; }
         public string?  Cin { get; set; }
         public string? Gender { get; set; } = null;

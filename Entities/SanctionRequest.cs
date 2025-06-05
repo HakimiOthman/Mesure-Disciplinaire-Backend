@@ -11,13 +11,13 @@ namespace MesureDisciplinaire.Entities
         public int Id { get; set; }
         public string Description { get; set; }
         public DateTime Request_Date { get; set; }
-        public string Details { get; set; }
+        public string? Details { get; set; } = null;
 
         [ForeignKey("Fault")]
-        public int FaultId { get; set; }
+        public int? FaultId { get; set; }
         public virtual Fault? Fault { get; set; }
 
-        [ForeignKey("Emloyee")]
+        [ForeignKey("EmployeeId")]
         public string EmployeeId { get; set; }
         public virtual Employee? Employee { get; set; }
 
@@ -38,6 +38,14 @@ namespace MesureDisciplinaire.Entities
         public virtual Meeting? Meeting { get; set; }
 
         public ICollection<RequestStatuses> Statuses { get; set; }
+        public override string ToString()
+        {
+
+            return $"Id: {Id}, Description: {Description}, Request_Date: {Request_Date}, Details: {Details}, " +
+                   $"FaultId: {FaultId}, EmployeeId: {EmployeeId}, RequesterId: {RequesterId}, " +
+                   $"LastValidatorId: {LastValidatorId}, Attachments: {Attachments}, ValidationLevel: {ValidationLevel}, " +
+                   $"validate: {validate}, IsCancelled: {IsCancelled}";
+        }
 
     }
 }

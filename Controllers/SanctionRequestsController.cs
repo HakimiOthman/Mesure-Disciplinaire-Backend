@@ -78,52 +78,115 @@ namespace MesureDisciplinaire.Controllers
 
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutSanctionRequest(int id, SanctionRequest sanctionRequest)
+        public async Task<IActionResult> UpdateSanctionRequest(int id, [FromForm] SanctionRequestModel model, [FromForm] List<IFormFile>? files)
         {
-            if (id != sanctionRequest.Id)
-            {
-                return BadRequest();
-            }
-
             try
             {
-                await _sanctionRequestService.UpdateSanctionRequest(id, sanctionRequest);
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                return NotFound();
-            }
+                // Upload files if any
+                string? attachments = null;
 
-            return NoContent();
-        }
-
-        [HttpPost]
-        public async Task<ActionResult<SanctionRequest>> PostSanctionRequest([FromForm] SanctionRequestModel sanctionRequestModel, [FromForm] List<IFormFile>? files)
-        {
-            
-            try
-            {
-                string attachments= "" ;
-                if (files != null && files.Count != 0)
+                if (files != null && files.Count > 0)
                 {
-                    foreach (IFormFile file in files)
+                    var filePaths = new List<string>();
+                    foreach (var file in files)
                     {
                         if (file != null)
-                            attachments += await loadFile(file) + "||";
+                        {
+                            var savedPath = await loadFile(file);
+                            filePaths.Add(savedPath);
+                        }
                     }
-                }
-                else
-                    attachments = null;
-                
-                await _sanctionRequestService.AddSanctionRequest(sanctionRequestModel, attachments);
-            }
-            catch (DbUpdateException)
-            {
-                return Conflict("Id already exists");
-            }
 
-            return Ok( new { Message = "Request Added successfully" });
+                    attachments = string.Join("||", filePaths);
+                }
+
+                var result = await _sanctionRequestService.UpdateSanctionRequest(id, model, attachments);
+                if (!result)
+                {
+                    return NotFound("Sanction request not found.");
+                }
+
+                return Ok(new { message = "Sanction request updated successfully." });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
+
+
+        //[HttpPost]
+        //public async Task<ActionResult> PostSanctionRequest(
+        //    [FromForm] SanctionRequestModel sanctionRequestModel)
+        //        {
+        //    var files = sanctionRequestModel.Attachments;
+
+        //    try
+        //            {
+        //                string? attachments = null;
+
+        //                // Gérer l'upload des fichiers
+        //        if (files != null )
+        //        {
+        //            var filePaths = new List<string>();
+        //            foreach (var file in files)
+        //            {
+        //                if (file != null)
+        //                {
+        //                    var savedPath = await loadFile(file);
+        //                    filePaths.Add(savedPath);
+        //                }
+        //            }
+
+        //            // Concaténer les chemins avec "||" comme séparateur
+        //            attachments = string.Join("||", filePaths);
+        //        }
+        //        Console.WriteLine($"Attachments: {attachments}");
+
+        //        // Appeler le service pour ajouter la demande
+        //        await _sanctionRequestService.AddSanctionRequest(sanctionRequestModel, attachments);
+
+        //        return Ok(new { Message = "Request added successfully" });
+        //    }
+        //    catch (DbUpdateException)
+        //    {
+        //        return Conflict("Database update failed (maybe duplicate ID or foreign key constraint).");
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return StatusCode(500, $"Internal server error: {ex.Message}");
+        //    }
+        //}
+        [HttpPost]
+        public async Task<ActionResult> PostSanctionRequest(
+    [FromForm] SanctionRequestModel sanctionRequestModel,
+    [FromForm] List<IFormFile> attachments)
+        {
+            try
+            {
+                string? savedPaths = null;
+
+                if (attachments != null && attachments.Count > 0)
+                {
+                    var filePaths = new List<string>();
+                    foreach (var file in attachments)
+                    {
+                        var savedPath = await loadFile(file);
+                        filePaths.Add(savedPath);
+                    }
+
+                    savedPaths = string.Join("||", filePaths);
+                }
+
+                await _sanctionRequestService.AddSanctionRequest(sanctionRequestModel, savedPaths);
+                return Ok(new { Message = "Request added successfully" });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+
 
         private async Task<string> loadFile(IFormFile file)
         {

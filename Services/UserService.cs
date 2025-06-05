@@ -35,7 +35,7 @@ namespace MesureDisciplinaire.Services
         public async Task<List<User>> getUsers()
         {
             var users = await _dataDbContext.Users
-                .Where(u => u.Account_Status != "Supprimé" && !u.Deleted)
+                //.Where(u => u.Account_Status != "Supprimé" && !u.Deleted)
                 .Include(u => u.Employee) // Inclure les infos Employé
                 .ToListAsync();
 
@@ -210,14 +210,15 @@ namespace MesureDisciplinaire.Services
                 throw new ArgumentException("User not found");
             }
             user.Account_Status = "Supprimé";
+            user.Deleted = true;
             _dataDbContext.Users.Update(user);
-            var employee = await _dataDbContext.Employees.FirstOrDefaultAsync(e => e.Id == user.EmployeeId);
-            if (employee == null)
-            {
-                throw new ArgumentException("Employee not found");
-            }
-            employee.WithAccount = false;// Remove the user from the employee
-            _dataDbContext.Employees.Update(employee);
+            //var employee = await _dataDbContext.Employees.FirstOrDefaultAsync(e => e.Id == user.EmployeeId);
+            //if (employee == null)
+            //{
+            //    throw new ArgumentException("Employee not found");
+            //}
+            //employee.WithAccount = false;// Remove the user from the employee
+            //_dataDbContext.Employees.Update(employee);
 
             // Maybe w'll need supervisor info
             ////update the supervisor value in users included

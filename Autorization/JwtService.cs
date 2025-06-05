@@ -14,25 +14,27 @@ namespace MesureDisciplinaire.Autorization
         private readonly JwtToken _jwt;
         public JwtService( IOptions<JwtToken> jwt) {
             _jwt = jwt.Value; 
-        } 
-        
-        public async Task<JwtSecurityToken> createJwtToken( User user )
+        }
+
+        public async Task<JwtSecurityToken> createJwtToken(User user)
         {
-            if( user.photo == null )
+            if (user.photo == null)
             {
                 user.photo = "";
             }
+
             var claims = new List<Claim>
-            {
-                //new Claim("uid" , user.Id) ,
-                new Claim(ClaimTypes.Name , user.First_Name + " " + user.Last_Name) ,
-                //new Claim(JwtRegisteredClaimNames.Email, user.Email),
-                new Claim("photo" , user.photo ),
-                new Claim(ClaimTypes.Role, user.Role),
-                new Claim(ClaimTypes.NameIdentifier, user.Id)
-            };
+    {
+        new Claim(ClaimTypes.Name, user.First_Name + " " + user.Last_Name),
+        new Claim("photo", user.photo),
+        new Claim(ClaimTypes.Role, user.Role),
+        new Claim(ClaimTypes.NameIdentifier, user.Id),
+    new Claim("employee_id", user.EmployeeId ?? "") // Custom claim for employee ID
+    };
+
             var symmerticSecurityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key));
             var signingCredentials = new SigningCredentials(symmerticSecurityKey, SecurityAlgorithms.HmacSha256);
+
             var jwtSecurityToken = new JwtSecurityToken
             (
                 expires: DateTime.Now.AddDays(_jwt.DurationInDay),
@@ -40,9 +42,11 @@ namespace MesureDisciplinaire.Autorization
                 issuer: _jwt.Issuer,
                 claims: claims,
                 audience: _jwt.Audience
-            ) ;
-            return jwtSecurityToken; 
+            );
+
+            return jwtSecurityToken;
         }
+
 
     }
 }

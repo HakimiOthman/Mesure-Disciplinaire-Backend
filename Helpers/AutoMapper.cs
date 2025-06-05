@@ -11,8 +11,8 @@ namespace MesureDisciplinaire.Helpers
             CreateMap<Entities.Employee, User>();
             CreateMap<User, Entities.Employee>();
             CreateMap<SanctionRequest, SanctionRequestModel>();
-            CreateMap<SanctionRequestModel, SanctionRequest>();
-            CreateMap<EmployeeDetailsStatistics, User>();
+            CreateMap<SanctionRequestModel, SanctionRequest>()
+                .ForMember(dest => dest.Request_Date, opt => opt.MapFrom(src => src.Request_Date)); CreateMap<EmployeeDetailsStatistics, User>();
             CreateMap<User, EmployeeDetailsStatistics>();
         }
 

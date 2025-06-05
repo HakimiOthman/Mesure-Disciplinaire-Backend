@@ -57,33 +57,193 @@ namespace MesureDisciplinaire.Services
                     .FirstOrDefaultAsync(s => s.Id == id);
         }
 
-        public async Task UpdateSanctionRequest(int id, SanctionRequest sanctionRequest)
+        //public async Task UpdateSanctionRequest(int id, SanctionRequest sanctionRequest)
+        //{
+        //    _context.Entry(sanctionRequest).State = EntityState.Modified;
+        //    await _context.SaveChangesAsync();
+        //}
+        public async Task<bool> UpdateSanctionRequest(int id, SanctionRequestModel model, string? attachments)
         {
-            _context.Entry(sanctionRequest).State = EntityState.Modified;
+            var existingRequest = await _context.SanctionRequests.FindAsync(id);
+            if (existingRequest == null)
+                return false;
+
+            // Update basic fields
+            existingRequest.Description = model.Description;
+            existingRequest.Details = model.Details;
+            existingRequest.Request_Date = model.Request_Date;
+            existingRequest.EmployeeId = model.EmployeeId;
+            existingRequest.RequesterId = model.RequesterId;
+
+            // Update fault if needed
+            if (model.FaultId != null)
+            {
+                existingRequest.FaultId = model.FaultId;
+            }
+            else if (!string.IsNullOrEmpty(model.FaultTitle))
+            {
+                var newFault = new Fault
+                {
+                    Title = model.FaultTitle,
+                    TitleAr = model.FaultTitleAr,
+                    Type = model.FaultType,
+                    IsValidated = model.FaultIsValidated ?? true
+                };
+
+                await _context.Faults.AddAsync(newFault);
+                await _context.SaveChangesAsync();
+                existingRequest.FaultId = newFault.Id;
+            }
+
+            // Update attachments if provided
+            if (!string.IsNullOrEmpty(attachments))
+            {
+                existingRequest.Attachments = attachments;
+            }
+
+            // Optional: Recalculate validation if employee changed
+            if (existingRequest.EmployeeId != model.EmployeeId)
+            {
+                int supNum = await getSupervisorsNumber(model.EmployeeId);
+                existingRequest.ValidationLevel = $"0/{supNum}";
+
+                var firstValidator = await getFirstSupervisorUser(model.EmployeeId);
+                var user = await _context.Users.FirstOrDefaultAsync(u => u.EmployeeId == firstValidator.Id);
+                if (user != null)
+                {
+                    existingRequest.LastValidatorId = user.Id;
+                }
+            }
+
             await _context.SaveChangesAsync();
+            return true;
         }
-    
+
+
         public async Task<int> AddSanctionRequest(SanctionRequestModel sanctionRequestModel, string attachments)
         {
+            // Mapper le modèle vers l'entité SanctionRequest
             SanctionRequest sanctionRequest = _mapper.Map<SanctionRequest>(sanctionRequestModel);
 
+            // Gérer la création d'une nouvelle faute si FaultId est null
             if (sanctionRequestModel.FaultId == null)
             {
-                await _context.Faults.AddAsync(sanctionRequest.Fault);
+                var fault = new Fault
+                {
+                    Title = sanctionRequestModel.FaultTitle,
+                    TitleAr = sanctionRequestModel.FaultTitleAr,
+                    Type = sanctionRequestModel.FaultType,
+                    IsValidated = sanctionRequestModel.FaultIsValidated ?? true
+                };
+                    
+                await _context.Faults.AddAsync(fault);
                 await _context.SaveChangesAsync();
 
+                sanctionRequest.FaultId = fault.Id; // Lier la faute créée à la requête
             }
-            else
-            {
-                sanctionRequest.Fault = null;
-            }
-            sanctionRequest.Attachments = attachments;
-            string supNum = (await getSupervisorsNumber(sanctionRequest.RequesterId)).ToString();
-            sanctionRequest.ValidationLevel = "0/" + supNum;
-            sanctionRequest.LastValidatorId = sanctionRequest.RequesterId;
+
+            // Ajouter les pièces jointes si disponibles
+            sanctionRequest.Attachments = attachments;  
+
+            // Calculer les superviseurs nécessaires à la validation
+            int supNum = await getSupervisorsNumber(sanctionRequestModel.EmployeeId);
+            sanctionRequest.ValidationLevel = $"0/{supNum}";
+
+            // Déterminer le premier validateur (le premier superviseur direct ayant un compte utilisateur valide)
+            var firstValidator = await getFirstSupervisorUser(sanctionRequestModel.EmployeeId);
+             var user = await _context.Users
+                                         .FirstOrDefaultAsync(u => u.EmployeeId == firstValidator.Id);
+            sanctionRequest.LastValidatorId = user.Id;
+            Console.WriteLine("=============> LastValidatorId  = " + sanctionRequest.LastValidatorId);
+
+            Console.WriteLine("=============> Progress  = " + sanctionRequest.ToString());
+
+            // Ajouter la requête de sanction
             await _context.SanctionRequests.AddAsync(sanctionRequest);
             return await _context.SaveChangesAsync();
         }
+        private async Task<Employee?> getFirstSupervisorUser(string EmployeeId)
+        {
+            var user = await _context.Employees
+                //.Include(u => u.Employee)
+                .Include(e => e.Supervisor)
+                .FirstOrDefaultAsync(u => u.Id == EmployeeId);
+
+            if (user?.Supervisor == null)
+                return null;
+
+
+
+            Employee currentSupervisor = user?.Supervisor;
+            Console.WriteLine("=============> getFirstSupervisorUser  = " + currentSupervisor.Id);
+            if (currentSupervisor == null)
+                return null;
+            else
+                return currentSupervisor;
+
+
+            //while (currentSupervisor != null)
+            //{
+            //    if (currentSupervisor.Id == user.Id)
+            //        break; // éviter boucle infinie
+
+            //    // 🟢 Comparer avec EmployeeId (champ string)
+            //    var supUser = await _context.Employees
+            //         .FirstOrDefaultAsync(u => u.Id == currentSupervisor.Id);
+
+
+            //    //if (supUser != null && supUser.Role != "admin" && supUser.Role != "superadmin")
+            //    //    return supUser;
+
+            //    currentSupervisor = currentSupervisor.Supervisor;
+            //}
+
+        }
+
+
+        public async Task<int> getSupervisorsNumber(string EmployeeId)
+        {
+            Console.WriteLine("=============> employeeId  = " + EmployeeId);
+            int supNum = 0;
+
+            Employee user = await _context.Employees
+                .Include(e => e.Supervisor)
+                .SingleOrDefaultAsync(u => u.Id == EmployeeId);
+
+            if (user?.Supervisor == null)
+            {
+                Console.WriteLine("Has no Supervisor !!!!!");
+                return supNum;
+            }
+
+            var visited = new HashSet<string>();
+            Employee currentSupervisor = user.Supervisor;
+
+            while (currentSupervisor != null)
+            {
+                if (!visited.Add(currentSupervisor.Id))
+                {
+                    Console.WriteLine("Cycle detected, breaking loop.");
+                    break; // éviter boucle infinie
+                }
+
+                supNum++;
+                Console.WriteLine($"=> Supervisor: {currentSupervisor.Id} - SupervisorId: {currentSupervisor.SupervisorId}");
+
+                if (currentSupervisor.SupervisorId == null)
+                    break;
+
+                currentSupervisor = await _context.Employees
+                    .Include(e => e.Supervisor)
+                    .FirstOrDefaultAsync(e => e.Id == currentSupervisor.SupervisorId);
+            }
+
+            Console.WriteLine("=============> Total Supervisors  = " + supNum);
+            return supNum;
+        }
+
+
+
 
 
         public async Task<object> DeleteSanctionRequest(int id)
@@ -102,34 +262,34 @@ namespace MesureDisciplinaire.Services
 
         // get all supervisors that need to verify: 
         
-        public async Task<int> getSupervisorsNumber(string requesterId)
-        {
-            int supNum = 0;
-            //User user = await _context.Users
-            //                          .Include(u => u.Supervisor)
-            //                          .SingleOrDefaultAsync(u => u.Id == requesterId);
-            //User supervisor = user?.SupervisorId;
+        //public async Task<int> getSupervisorsNumber(string requesterId)
+        //{
+        //    int supNum = 0;
+        //    User user = await _context.Users
+        //                              .Include(u => u.Supervisor)
+        //                              .SingleOrDefaultAsync(u => u.EmployeeId == requesterId);
+        //    User supervisor = await _context.Users.SingleOrDefaultAsync(u => u.EmployeeId == user.Supervisor.Id);
 
-            //while (supervisor != null)
-            //{
-            //    if (supervisor.Role == "superadmin" || supervisor.Role == "admin")
-            //        break; 
+        //    while (supervisor != null)
+        //    {
+        //        if (supervisor.Role == "superadmin" || supervisor.Role == "admin")
+        //            break;
 
-            //    supNum++;
+        //        supNum++;
 
-            //    if (supervisor.SupervisorId != null)
-            //    {
-            //        supervisor = await _context.Users
-            //                                   .Include(u => u.Supervisor)
-            //                                   .FirstOrDefaultAsync(u => u.Id == supervisor.SupervisorId);
-            //    }
-            //    else
-            //    {
-            //        supervisor = null;
-            //    }
-            //}
-            return supNum;
-        }
+        //        if (supervisor.SupervisorId != null)
+        //        {
+        //            supervisor = await _context.Users
+        //                                       .Include(u => u.Supervisor)
+        //                                       .FirstOrDefaultAsync(u => u.Id == supervisor.SupervisorId);
+        //        }
+        //        else
+        //        {
+        //            supervisor = null;
+        //        }
+        //    }
+        //    return supNum;
+        //}
         public async Task SetLevel(SanctionRequestModel sanctionRequestModel)
         {
             SanctionRequest sanctionRequest = _mapper.Map<SanctionRequest>(sanctionRequestModel);

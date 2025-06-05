@@ -25,9 +25,10 @@ namespace MesureDisciplinaire.Entities
         public string? photo { get; set; } = null;
 
         public DateTime? CreationDate { get; set; } = DateTime.Now;
-        [ForeignKey("EmployeeId")]
-        public string? EmployeeId { get; set; } 
-        public Employee? Employee { get; set; } = null;
+        [ForeignKey("Employee")]
+        public string? EmployeeId { get; set; }
+        public Employee? Employee { get; set; }
+
         [ForeignKey("SupervisorId")]
         public string? SupervisorId { get; set; }
         public virtual Employee? Supervisor { get; set; } = null;

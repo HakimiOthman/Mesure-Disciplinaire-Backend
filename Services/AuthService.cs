@@ -15,6 +15,7 @@ namespace MesureDisciplinaire.Services
 
         private readonly DataDbContext _dataDbContext;
         private readonly IJwtService _jwtService;
+        private readonly IEmployeeService _employeeService;
         private readonly IMapper _mapper;
         // combined value with password in hashing 
         private const int saltSize = 16;
@@ -28,11 +29,13 @@ namespace MesureDisciplinaire.Services
         {
 
         }
-        public AuthService(DataDbContext dataDbContext, IJwtService jwtService, IMapper mapper)
+        public AuthService(DataDbContext dataDbContext, IJwtService jwtService, IMapper mapper, IEmployeeService employeeService)
         {
             _dataDbContext = dataDbContext;
             _jwtService = jwtService;
             _mapper = mapper;
+            _employeeService = employeeService;
+
         }
         public async Task<AuthResponse> registration(RegisterModel model)
         {
@@ -41,29 +44,53 @@ namespace MesureDisciplinaire.Services
             {
                 return new AuthResponse { Message = "l'email existe déja" };
             }
-            if (_dataDbContext.Users.FirstOrDefault(x => x.Id == model.Id) is not null)
+            if (_dataDbContext.Users.FirstOrDefault(x => x.EmployeeId == model.Id) is not null)
             {
                 return new AuthResponse { Message = "l'identifiant existe déja" };
             }
 
             //var newUser = AutoMapper.registerModelToUser(model);
             var newUser = _mapper.Map<User>(model);
-            newUser.Account_Status = "Inactive";
+            var newEmployee = new Employee();
+            if (newEmployee is null)
+            {
+                return new AuthResponse { Message = "Erreur lors de la création de l'utilisateur" };
+            }
+            newEmployee.Id = model.Id;
+            newEmployee.Cin = model.Cin;
+            newEmployee.First_Name = model.First_Name;
+            newEmployee.Last_Name = model.Last_Name;
+            newEmployee.Email = model.Email;
+            newEmployee.CreationDate = DateTime.Now;
+            newEmployee.WithAccount = true; // Set the WithAccount property to true
+            var result = await _employeeService.createEmployee(newEmployee);
+            if(result != null)
+            {
+            newUser.EmployeeId = model.Id;
+            newUser.CIN = model.Cin;
+            newUser.First_Name = model.First_Name;
+            newUser.Last_Name = model.Last_Name;
+            newUser.Email = model.Email;
+            newUser.Role = model.Role ?? "guest"; // Default to "guest" if Role is not provided
+            newUser.Account_Status = "Active"; // Default account status
+            newUser.CreationDate = DateTime.Now;
+            newUser.Employee = newEmployee; // Associate the Employee with the User
+            newUser.Password = hashPassword(model.Password);
+            }
+
             Console.WriteLine( " Test " + model.GetType());
             foreach ( var p in model.GetType().GetProperties() )
             {
                 Console.WriteLine($"Attribute Name: {p}");
             }
-            Console.WriteLine(" Test " + newUser.GetType());
-            foreach (var p in newUser.GetType().GetProperties())
+            Console.WriteLine(" Test " + newEmployee.GetType());
+            foreach (var p in newEmployee.GetType().GetProperties())
             {
                 Console.WriteLine($"Attribute Name: {p}");
             }
-            newUser.Password = hashPassword(newUser.Password);
-
             try
             {
-                _dataDbContext.Add(newUser);
+                _dataDbContext.Users.Add( newUser );
                 _dataDbContext.SaveChangesAsync();
             }
             catch (Exception ex)
@@ -110,7 +137,7 @@ namespace MesureDisciplinaire.Services
             var authResponse = new AuthResponse();
             var user = new User(); 
             if (!string.IsNullOrEmpty(model.Id))
-                user = _dataDbContext.Users.FirstOrDefault(x => x.Id == model.Id); 
+                user = _dataDbContext.Users.FirstOrDefault(x => x.EmployeeId == model.Id); 
             else
                 user = _dataDbContext.Users.FirstOrDefault(x => x.Email == model.Email);
 
@@ -131,8 +158,9 @@ namespace MesureDisciplinaire.Services
             authResponse.Token = new JwtSecurityTokenHandler().WriteToken(token);
             authResponse.IsAuthenticated = true;
             authResponse.ExpiresOn = token.ValidTo;
-            authResponse.Role = "user";
+            authResponse.Role = user.Role;
             authResponse.Username = user.First_Name + " " + user.Last_Name;
+            authResponse.EmployeeId = user.EmployeeId ?? string.Empty; // Ensure EmployeeId is not null
             return authResponse;
         }
 

@@ -294,6 +294,7 @@ namespace MesureDisciplinaire.Services
             if (user != null)
             {
                 Console.WriteLine("User found for deletion: " + user.Id);
+                user.Account_Status = "Supprimé";
                 user.Deleted = true;
                 _dataDbContext.Users.Update(user);
             }
@@ -371,6 +372,7 @@ namespace MesureDisciplinaire.Services
                     .FirstOrDefaultAsync(u => u.EmployeeId == id);
                 if (user != null)
                 {
+                    existingEmployee.WithAccount = true;
                     user.Account_Status = "Inactive";
                     _dataDbContext.Users.Update(user);
                     await _dataDbContext.SaveChangesAsync();

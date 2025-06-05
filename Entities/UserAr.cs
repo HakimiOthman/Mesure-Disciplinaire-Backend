@@ -6,12 +6,13 @@ namespace MesureDisciplinaire.Entities
 {
     public class UserAr
     {
-        [Key, MaxLength(15)]
+        [Key, MaxLength(36)]
         public string Id { get; set; }
         public string? First_Name { get; set; }
         public string? Last_Name { get; set; }
         public string? Address { get; set; }
         [ForeignKey("UserId")]
+        [Key, MaxLength(36)]
         public string? UserId { get; set; }
 
         [JsonIgnore]
