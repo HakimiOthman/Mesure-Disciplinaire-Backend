@@ -122,9 +122,9 @@ namespace MesureDisciplinaire.Services
 
         public async Task<int> AddSanctionRequest(SanctionRequestModel sanctionRequestModel, string attachments)
         {
+            Console.WriteLine("=============> SanctionRequestModel  = " + sanctionRequestModel.ToString());
             // Mapper le modèle vers l'entité SanctionRequest
             SanctionRequest sanctionRequest = _mapper.Map<SanctionRequest>(sanctionRequestModel);
-
             // Gérer la création d'une nouvelle faute si FaultId est null
             if (sanctionRequestModel.FaultId == null)
             {
@@ -155,9 +155,9 @@ namespace MesureDisciplinaire.Services
                                          .FirstOrDefaultAsync(u => u.EmployeeId == firstValidator.Id);
             sanctionRequest.LastValidatorId = user.Id;
             Console.WriteLine("=============> LastValidatorId  = " + sanctionRequest.LastValidatorId);
+            sanctionRequest.Type = sanctionRequestModel.Type;
 
             Console.WriteLine("=============> Progress  = " + sanctionRequest.ToString());
-
             // Ajouter la requête de sanction
             await _context.SanctionRequests.AddAsync(sanctionRequest);
             return await _context.SaveChangesAsync();

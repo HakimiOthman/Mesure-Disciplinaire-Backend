@@ -82,6 +82,7 @@ namespace MesureDisciplinaire.Controllers
         {
             try
             {
+                Console.WriteLine($"Received model: {model}");
                 // Upload files if any
                 string? attachments = null;
 

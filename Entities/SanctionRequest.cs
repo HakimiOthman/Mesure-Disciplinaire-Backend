@@ -12,6 +12,7 @@ namespace MesureDisciplinaire.Entities
         public string Description { get; set; }
         public DateTime Request_Date { get; set; }
         public string? Details { get; set; } = null;
+        public string? Type { get; set; } = null; // Type of sanction request, e.g., "Warning", "Suspension", etc.
 
         [ForeignKey("Fault")]
         public int? FaultId { get; set; }

@@ -12,6 +12,7 @@ namespace MesureDisciplinaire.Models
         public string? Description { get; set; }
         public string? Details { get; set; } = null;
         public DateTime Request_Date { get; set; }
+        public string? Type { get; set; }
         public int? FaultId { get; set; }
         public Fault? Fault { get; set; }
         public string? EmployeeId { get; set; }
@@ -25,8 +26,14 @@ namespace MesureDisciplinaire.Models
             public string? FaultType { get; set; }
             public bool? FaultIsValidated { get; set; }
 
-            // Non utilisé ici mais peut servir si tu veux faire une vérification côté modèle
-     
+        // Non utilisé ici mais peut servir si tu veux faire une vérification côté modèle
 
+        public override string ToString()
+        {
+            return $"Id: {Id}, Description: {Description}, Request_Date: {Request_Date}, Details: {Details}, " +
+                   $"Type: {Type}, FaultId: {FaultId}, EmployeeId: {EmployeeId}, RequesterId: {RequesterId}, " +
+                   $"SupervisorId: {SupervisorId}, FaultTitle: {FaultTitle}, FaultTitleAr: {FaultTitleAr}, " +
+                   $"FaultType: {FaultType}, FaultIsValidated: {FaultIsValidated}";
+        }
     }
 }

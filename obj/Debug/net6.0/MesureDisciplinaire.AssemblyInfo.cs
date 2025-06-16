@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MesureDisciplinaire")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+94baf51514a1d8efb2981d682638fe0b5ef1b495")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2105e7ceab0704707397fe5033b210048e10aa98")]
 [assembly: System.Reflection.AssemblyProductAttribute("MesureDisciplinaire")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MesureDisciplinaire")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
