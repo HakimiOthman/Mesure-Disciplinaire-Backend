@@ -306,22 +306,24 @@ namespace MesureDisciplinaire.Controllers
         //    return Ok(result);
         //}
 
-        //[HttpGet("getArInfo")]
-        //public async Task<IActionResult> GetDocumentParams(int sanctionId)
-        //{
-        //    var result = await _employeeService.GetDocumentParams(sanctionId);
+        [HttpGet("getArInfo")]
+        public async Task<ActionResult<object>> GetDocumentParams(int sanctionId)
+        {
+            var result = await _employeeService.GetDocumentParams(sanctionId);
 
-        //    if (result == null)
-        //    {
-        //        return NotFound();
-        //    }
+            if (result == null)
+            {
+                return NotFound();
+            }
 
-        //    return Ok(result);
-        //}
+            return Ok(result);
+        }
 
         [HttpGet("GetEmployeeWithStatistics")]
-        public async Task<IActionResult> GetEmployeeWithStatistics(string userId)
+        public async Task<ActionResult<EmployeeDetailsStatistics>> GetEmployeeWithStatistics(string userId)
         {
+            Console.WriteLine("waaaaaaaleadaaaaaaaaw");
+            Console.WriteLine(userId);
             var employee = await _employeeService.GetEmployeeWithStatistics(userId);
             if (employee == null)
             {
@@ -333,7 +335,6 @@ namespace MesureDisciplinaire.Controllers
         [HttpPost("addMultiple")]
         public async Task<IActionResult> ImportMultipleEmployees([FromBody] List<Entities.Employee> employees)
         {
-            Console.WriteLine("waaaaaaaleadaaaaaaaaw");
             Console.WriteLine(employees);
             if (employees == null || employees.Count == 0)
                 return BadRequest("No employees provided.");

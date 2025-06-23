@@ -437,7 +437,8 @@ namespace MesureDisciplinaire.Services
                     sr.Employee.Id,
                     sr.Employee.Cin,
                 }).FirstOrDefaultAsync();
-
+            Console.WriteLine("Service -------- : "+ res);
+            Console.WriteLine(res.Cin + res.Id + res.Title); 
 
 
             return res;
@@ -445,12 +446,13 @@ namespace MesureDisciplinaire.Services
 
         public async Task<EmployeeDetailsStatistics> GetEmployeeWithStatistics(string userId)
         {
-            EmployeeDetailsStatistics eds = _mapper.Map<EmployeeDetailsStatistics>(await _dataDbContext.Users.FirstOrDefaultAsync(u => u.Id == userId));
+            Console.WriteLine("Service : Getting employee statistics for userId: " + userId);
+            EmployeeDetailsStatistics eds = _mapper.Map<EmployeeDetailsStatistics>(await _dataDbContext.Employees.FirstOrDefaultAsync(u => u.Id == userId));
             int faultsNum = await _dataDbContext.SanctionRequests.CountAsync(sr => sr.EmployeeId == userId && sr.validate == true); // all sanctions that have been validated by the HR herself and belong to this employee
             int requestsNum = await _dataDbContext.SanctionRequests.CountAsync(sr => sr.EmployeeId == userId); // all sanctions that belong to this employee
             eds.faultsNumber = faultsNum;
             eds.requestsNumber = requestsNum;
-
+            Console.WriteLine(eds.ToString());
             return eds;
         }
     }
