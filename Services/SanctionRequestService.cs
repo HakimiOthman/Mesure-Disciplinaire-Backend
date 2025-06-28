@@ -52,8 +52,6 @@ namespace MesureDisciplinaire.Services
                     .Include(s => s.LastValidator)
                     .Include(s => s.Requester)
                     .Include(s => s.Fault)
-                    .Include(s => s.Statuses)
-                        .ThenInclude(status => status.Validator)
                     .FirstOrDefaultAsync(s => s.Id == id);
         }
 
@@ -101,20 +99,7 @@ namespace MesureDisciplinaire.Services
                 existingRequest.Attachments = attachments;
             }
 
-            // Optional: Recalculate validation if employee changed
-            if (existingRequest.EmployeeId != model.EmployeeId)
-            {
-                int supNum = await getSupervisorsNumber(model.EmployeeId);
-                existingRequest.ValidationLevel = $"0/{supNum}";
-
-                var firstValidator = await getFirstSupervisorUser(model.EmployeeId);
-                var user = await _context.Users.FirstOrDefaultAsync(u => u.EmployeeId == firstValidator.Id);
-                if (user != null)
-                {
-                    existingRequest.LastValidatorId = user.Id;
-                }
-            }
-
+      
             await _context.SaveChangesAsync();
             return true;
         }
@@ -200,7 +185,7 @@ namespace MesureDisciplinaire.Services
 
         }
 
-
+        
         public async Task<int> getSupervisorsNumber(string EmployeeId)
         {
             Console.WriteLine("=============> employeeId  = " + EmployeeId);
@@ -322,30 +307,71 @@ namespace MesureDisciplinaire.Services
 
         public async Task<int> AddRequestStatuses(RequestStatuses requestStatus)
         {
-            RequestStatuses rs = await _context.RequestStatuses.FirstOrDefaultAsync(rs => rs.ValidatorId == requestStatus.ValidatorId && rs.SanctionId == requestStatus.SanctionId);
+            var existingStatus = await _context.RequestStatuses
+                                    .FirstOrDefaultAsync(rs => rs.ValidatorId == requestStatus.ValidatorId
+                                                            && rs.SanctionId == requestStatus.SanctionId);
 
-            if (rs != null)
+            if (existingStatus != null)
                 return 0;
 
-            // upgrade lastvalidator and progress using SetSanctionRequestLevel
-            // first we need to extract the level from level whic is a string
-            if (requestStatus.ValidatorId != null)
-            {
-                await UpgradeSanctionRequest(requestStatus.SanctionId);
-                await _context.RequestStatuses.AddAsync(requestStatus);
+            await _context.RequestStatuses.AddAsync(requestStatus);
+            await _context.SaveChangesAsync();
 
+            // Puis upgrade le niveau
+            await UpgradeSanctionRequest(requestStatus.SanctionId);
+
+            return 1;
+        }
+
+
+        public async Task<int> UpgradeSanctionRequest(int sanctionRequestId)
+        {
+            var sanction = await _context.SanctionRequests
+                                        .Include(s => s.LastValidator)
+                                        .FirstOrDefaultAsync(s => s.Id == sanctionRequestId);
+
+            if (sanction == null)
+                return 0;
+
+            string[] parts = sanction.ValidationLevel.Split('/');
+            int currentLevel = int.Parse(parts[0]);
+            int totalLevel = int.Parse(parts[1]);
+
+            // Incrémenter la partie validée
+            currentLevel++;
+
+            // Mettre à jour ValidationLevel
+            sanction.ValidationLevel = $"{currentLevel}/{totalLevel}";
+
+            // Trouver le superviseur suivant
+            var currentValidatorEmployeeId = sanction.LastValidator?.EmployeeId;
+
+            // Récupérer l'employé validateur actuel
+            var currentValidatorEmployee = await _context.Employees
+                                                        .Include(e => e.Supervisor)
+                                                        .FirstOrDefaultAsync(e => e.Id == currentValidatorEmployeeId);
+
+            // Trouver le superviseur suivant dans la chaîne
+            Employee nextSupervisor = currentValidatorEmployee?.Supervisor;
+
+            // Mettre à jour LastValidatorId avec le prochain valideur, s'il existe
+            if (nextSupervisor != null)
+            {
+                // Récupérer l'utilisateur lié au superviseur
+                var nextUser = await _context.Users.FirstOrDefaultAsync(u => u.EmployeeId == nextSupervisor.Id);
+                sanction.LastValidatorId = nextUser?.Id;
             }
+            else
+            {
+                // Plus de superviseur, donc validation complète, on peut choisir de mettre à null ou autre logique
+                sanction.LastValidatorId = null;
+                sanction.validate = true; // Optionnel, marque la demande comme validée complètement
+            }
+
+            _context.SanctionRequests.Update(sanction);
             return await _context.SaveChangesAsync();
         }
 
-        public async Task<int> UpgradeSanctionRequest(int santionRequestId)
-        {
-            SanctionRequest sq = await _context.SanctionRequests.FirstOrDefaultAsync(sq => sq.Id == santionRequestId);
-            string[] parts = sq.ValidationLevel.Split('/');
-            int level = int.Parse(parts[0]);
-            await SetSanctionRequestLevel(santionRequestId, ++level + "/" + await getSupervisorsNumber(sq.RequesterId));
-            return 1;
-        }
 
 
         // users requests 
@@ -475,13 +501,27 @@ namespace MesureDisciplinaire.Services
             return null; 
         }
 
-        /* Meeting Section : */
-        public async Task<Meeting> AddMeeting(Meeting  meeting)
+        // Service amélioré
+        public async Task<Meeting> AddMeeting(Meeting meeting)
         {
-            await _context.Meetings.AddAsync(meeting);
-            await _context.SaveChangesAsync();
-            return meeting;
+            Console.WriteLine($"AddMeeting Service: Ajout de la réunion - SanctionId: {meeting.SanctionId}, Date: {meeting.Meeting_Date}");
+
+            try
+            {
+                await _context.Meetings.AddAsync(meeting);
+                await _context.SaveChangesAsync();
+
+                Console.WriteLine($"AddMeeting Service: Réunion ajoutée avec succès. ID: {meeting.Id}");
+                return meeting;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"AddMeeting Service: Erreur lors de l'ajout: {ex.Message}");
+                throw; // Re-lancer l'exception pour qu'elle soit gérée par le contrôleur
+            }
         }
+
+
         public async Task<string> GetEmailForMeeting(int sanctionId)
         {
             var sr = await _context.SanctionRequests

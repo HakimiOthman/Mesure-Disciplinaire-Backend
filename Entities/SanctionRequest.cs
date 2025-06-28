@@ -37,7 +37,6 @@ namespace MesureDisciplinaire.Entities
         public bool? IsCancelled { get; set; } = false;
         public virtual Decision? Decision { get; set; }
         public virtual Meeting? Meeting { get; set; }
-
         public ICollection<RequestStatuses> Statuses { get; set; }
         public override string ToString()
         {

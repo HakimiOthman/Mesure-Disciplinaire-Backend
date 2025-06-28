@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "x+UCDqDVzY/0gTwW134SzHSxVJFoIEbmQcEb5HYMsXQ=",
+  "Hash": "z38UZ2iIVMwyF0YSKfvWCPSS9TzWED+U3WxUHYZft4c=",
   "Source": "MesureDisciplinaire",
   "BasePath": "_content/MesureDisciplinaire",
   "Mode": "Default",
@@ -57,6 +57,48 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\Meetings\\TE12345-ep-13-7-2024.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE2000-ep-25-5-2025.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Meetings/TE2000-ep-25-5-2025#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "glbtcdw0rz",
+      "Integrity": "DEB0WVoMnITT50UrKbZCaZM20ISOzA5mwmE+sUL0cnc=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Meetings\\TE2000-ep-25-5-2025.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE2000-ep-26-5-2025.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Meetings/TE2000-ep-26-5-2025#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "g79g90ufry",
+      "Integrity": "ZCQRvwB+rkze6e/Jdm2sJv+e06Q9Cty2qsI2PmXIRcc=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Meetings\\TE2000-ep-26-5-2025.pdf"
     },
     {
       "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE384058-ep-13-7-2024.pdf",
@@ -416,6 +458,69 @@
       "OriginalItemSpec": "wwwroot\\Sanctions\\TE0092-blame3-17-3-2025.pdf"
     },
     {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE2000-blame2-24-5-2025.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Sanctions/TE2000-blame2-24-5-2025#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "1tfubpq0j8",
+      "Integrity": "hTrkt9ygFaB02cxzMu83glFRlsnOb9CnrLaNooZT9Lg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Sanctions\\TE2000-blame2-24-5-2025.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE2000-blame2-26-5-2025.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Sanctions/TE2000-blame2-26-5-2025#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "sisjtv3zdt",
+      "Integrity": "JCBATVP4V5hTZKYaN357zJ2IlVaZ8jxEd/rJD6u0CGw=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Sanctions\\TE2000-blame2-26-5-2025.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE2000-ep-25-5-2025.pdf",
+      "SourceId": "MesureDisciplinaire",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\",
+      "BasePath": "_content/MesureDisciplinaire",
+      "RelativePath": "Sanctions/TE2000-ep-25-5-2025#[.{fingerprint}]?.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "k5zd29nu59",
+      "Integrity": "OOmLYL/8twwo9l0W4ljWwYwZflOUWmH7pdnQ+ZXoSL0=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Sanctions\\TE2000-ep-25-5-2025.pdf"
+    },
+    {
       "Identity": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE322940-avertissement-4-8-2024.pdf",
       "SourceId": "MesureDisciplinaire",
       "SourceType": "Discovered",
@@ -704,6 +809,170 @@
         {
           "Name": "integrity",
           "Value": "sha256-hdnzlR6XJj2g9EcO3UkmaAbRR/yUbaC/ErCvhGYsx5k="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE2000-ep-25-5-2025.glbtcdw0rz.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE2000-ep-25-5-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"DEB0WVoMnITT50UrKbZCaZM20ISOzA5mwmE+sUL0cnc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 25 Jun 2025 17:40:37 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "glbtcdw0rz"
+        },
+        {
+          "Name": "label",
+          "Value": "Meetings/TE2000-ep-25-5-2025.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-DEB0WVoMnITT50UrKbZCaZM20ISOzA5mwmE+sUL0cnc="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE2000-ep-25-5-2025.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE2000-ep-25-5-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"DEB0WVoMnITT50UrKbZCaZM20ISOzA5mwmE+sUL0cnc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 25 Jun 2025 17:40:37 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-DEB0WVoMnITT50UrKbZCaZM20ISOzA5mwmE+sUL0cnc="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE2000-ep-26-5-2025.g79g90ufry.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE2000-ep-26-5-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZCQRvwB+rkze6e/Jdm2sJv+e06Q9Cty2qsI2PmXIRcc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 26 Jun 2025 01:32:29 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "g79g90ufry"
+        },
+        {
+          "Name": "label",
+          "Value": "Meetings/TE2000-ep-26-5-2025.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ZCQRvwB+rkze6e/Jdm2sJv+e06Q9Cty2qsI2PmXIRcc="
+        }
+      ]
+    },
+    {
+      "Route": "Meetings/TE2000-ep-26-5-2025.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Meetings\\TE2000-ep-26-5-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZCQRvwB+rkze6e/Jdm2sJv+e06Q9Cty2qsI2PmXIRcc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 26 Jun 2025 01:32:29 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ZCQRvwB+rkze6e/Jdm2sJv+e06Q9Cty2qsI2PmXIRcc="
         }
       ]
     },
@@ -2098,6 +2367,252 @@
         {
           "Name": "integrity",
           "Value": "sha256-qRG0e/G+qUPBAsvnxNidNs6SQtkCgqZg+l/orVHUVRM="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE2000-blame2-24-5-2025.1tfubpq0j8.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE2000-blame2-24-5-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hTrkt9ygFaB02cxzMu83glFRlsnOb9CnrLaNooZT9Lg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Jun 2025 15:23:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "1tfubpq0j8"
+        },
+        {
+          "Name": "label",
+          "Value": "Sanctions/TE2000-blame2-24-5-2025.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-hTrkt9ygFaB02cxzMu83glFRlsnOb9CnrLaNooZT9Lg="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE2000-blame2-24-5-2025.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE2000-blame2-24-5-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hTrkt9ygFaB02cxzMu83glFRlsnOb9CnrLaNooZT9Lg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Jun 2025 15:23:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-hTrkt9ygFaB02cxzMu83glFRlsnOb9CnrLaNooZT9Lg="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE2000-blame2-26-5-2025.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE2000-blame2-26-5-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"JCBATVP4V5hTZKYaN357zJ2IlVaZ8jxEd/rJD6u0CGw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 26 Jun 2025 01:38:18 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-JCBATVP4V5hTZKYaN357zJ2IlVaZ8jxEd/rJD6u0CGw="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE2000-blame2-26-5-2025.sisjtv3zdt.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE2000-blame2-26-5-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"JCBATVP4V5hTZKYaN357zJ2IlVaZ8jxEd/rJD6u0CGw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 26 Jun 2025 01:38:18 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "sisjtv3zdt"
+        },
+        {
+          "Name": "label",
+          "Value": "Sanctions/TE2000-blame2-26-5-2025.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-JCBATVP4V5hTZKYaN357zJ2IlVaZ8jxEd/rJD6u0CGw="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE2000-ep-25-5-2025.k5zd29nu59.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE2000-ep-25-5-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"OOmLYL/8twwo9l0W4ljWwYwZflOUWmH7pdnQ+ZXoSL0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 25 Jun 2025 17:58:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "k5zd29nu59"
+        },
+        {
+          "Name": "label",
+          "Value": "Sanctions/TE2000-ep-25-5-2025.pdf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-OOmLYL/8twwo9l0W4ljWwYwZflOUWmH7pdnQ+ZXoSL0="
+        }
+      ]
+    },
+    {
+      "Route": "Sanctions/TE2000-ep-25-5-2025.pdf",
+      "AssetFile": "C:\\Users\\ACH\\OneDrive\\Bureau\\MesureDisciplinaireBackend-master\\wwwroot\\Sanctions\\TE2000-ep-25-5-2025.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8026232"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"OOmLYL/8twwo9l0W4ljWwYwZflOUWmH7pdnQ+ZXoSL0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 25 Jun 2025 17:58:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-OOmLYL/8twwo9l0W4ljWwYwZflOUWmH7pdnQ+ZXoSL0="
         }
       ]
     },

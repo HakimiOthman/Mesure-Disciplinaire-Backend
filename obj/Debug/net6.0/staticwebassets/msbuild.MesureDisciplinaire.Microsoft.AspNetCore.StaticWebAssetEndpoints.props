@@ -24,6 +24,30 @@
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-hdnzlR6XJj2g9EcO3UkmaAbRR/yUbaC/ErCvhGYsx5k="}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"5570756"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022hdnzlR6XJj2g9EcO3UkmaAbRR/yUbaC/ErCvhGYsx5k=\u0022"},{"Name":"Last-Modified","Value":"Fri, 20 Sep 2024 01:55:00 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Meetings/TE2000-ep-25-5-2025.glbtcdw0rz.pdf">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Meetings\TE2000-ep-25-5-2025.pdf'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"glbtcdw0rz"},{"Name":"integrity","Value":"sha256-DEB0WVoMnITT50UrKbZCaZM20ISOzA5mwmE\u002BsUL0cnc="},{"Name":"label","Value":"_content/MesureDisciplinaire/Meetings/TE2000-ep-25-5-2025.pdf"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"8026232"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022DEB0WVoMnITT50UrKbZCaZM20ISOzA5mwmE\u002BsUL0cnc=\u0022"},{"Name":"Last-Modified","Value":"Wed, 25 Jun 2025 17:40:37 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Meetings/TE2000-ep-25-5-2025.pdf">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Meetings\TE2000-ep-25-5-2025.pdf'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-DEB0WVoMnITT50UrKbZCaZM20ISOzA5mwmE\u002BsUL0cnc="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"8026232"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022DEB0WVoMnITT50UrKbZCaZM20ISOzA5mwmE\u002BsUL0cnc=\u0022"},{"Name":"Last-Modified","Value":"Wed, 25 Jun 2025 17:40:37 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Meetings/TE2000-ep-26-5-2025.g79g90ufry.pdf">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Meetings\TE2000-ep-26-5-2025.pdf'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"g79g90ufry"},{"Name":"integrity","Value":"sha256-ZCQRvwB\u002Brkze6e/Jdm2sJv\u002Be06Q9Cty2qsI2PmXIRcc="},{"Name":"label","Value":"_content/MesureDisciplinaire/Meetings/TE2000-ep-26-5-2025.pdf"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"8026232"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022ZCQRvwB\u002Brkze6e/Jdm2sJv\u002Be06Q9Cty2qsI2PmXIRcc=\u0022"},{"Name":"Last-Modified","Value":"Thu, 26 Jun 2025 01:32:29 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Meetings/TE2000-ep-26-5-2025.pdf">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Meetings\TE2000-ep-26-5-2025.pdf'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-ZCQRvwB\u002Brkze6e/Jdm2sJv\u002Be06Q9Cty2qsI2PmXIRcc="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"8026232"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022ZCQRvwB\u002Brkze6e/Jdm2sJv\u002Be06Q9Cty2qsI2PmXIRcc=\u0022"},{"Name":"Last-Modified","Value":"Thu, 26 Jun 2025 01:32:29 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Meetings/TE384058-ep-13-7-2024.pdf">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Meetings\TE384058-ep-13-7-2024.pdf'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
@@ -227,6 +251,42 @@
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-qRG0e/G\u002BqUPBAsvnxNidNs6SQtkCgqZg\u002Bl/orVHUVRM="}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"8026232"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022qRG0e/G\u002BqUPBAsvnxNidNs6SQtkCgqZg\u002Bl/orVHUVRM=\u0022"},{"Name":"Last-Modified","Value":"Thu, 17 Apr 2025 11:22:37 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Sanctions/TE2000-blame2-24-5-2025.1tfubpq0j8.pdf">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Sanctions\TE2000-blame2-24-5-2025.pdf'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"1tfubpq0j8"},{"Name":"integrity","Value":"sha256-hTrkt9ygFaB02cxzMu83glFRlsnOb9CnrLaNooZT9Lg="},{"Name":"label","Value":"_content/MesureDisciplinaire/Sanctions/TE2000-blame2-24-5-2025.pdf"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"8026232"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022hTrkt9ygFaB02cxzMu83glFRlsnOb9CnrLaNooZT9Lg=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Jun 2025 15:23:09 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Sanctions/TE2000-blame2-24-5-2025.pdf">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Sanctions\TE2000-blame2-24-5-2025.pdf'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-hTrkt9ygFaB02cxzMu83glFRlsnOb9CnrLaNooZT9Lg="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"8026232"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022hTrkt9ygFaB02cxzMu83glFRlsnOb9CnrLaNooZT9Lg=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Jun 2025 15:23:09 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Sanctions/TE2000-blame2-26-5-2025.pdf">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Sanctions\TE2000-blame2-26-5-2025.pdf'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-JCBATVP4V5hTZKYaN357zJ2IlVaZ8jxEd/rJD6u0CGw="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"8026232"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022JCBATVP4V5hTZKYaN357zJ2IlVaZ8jxEd/rJD6u0CGw=\u0022"},{"Name":"Last-Modified","Value":"Thu, 26 Jun 2025 01:38:18 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Sanctions/TE2000-blame2-26-5-2025.sisjtv3zdt.pdf">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Sanctions\TE2000-blame2-26-5-2025.pdf'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"sisjtv3zdt"},{"Name":"integrity","Value":"sha256-JCBATVP4V5hTZKYaN357zJ2IlVaZ8jxEd/rJD6u0CGw="},{"Name":"label","Value":"_content/MesureDisciplinaire/Sanctions/TE2000-blame2-26-5-2025.pdf"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"8026232"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022JCBATVP4V5hTZKYaN357zJ2IlVaZ8jxEd/rJD6u0CGw=\u0022"},{"Name":"Last-Modified","Value":"Thu, 26 Jun 2025 01:38:18 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Sanctions/TE2000-ep-25-5-2025.k5zd29nu59.pdf">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Sanctions\TE2000-ep-25-5-2025.pdf'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"k5zd29nu59"},{"Name":"integrity","Value":"sha256-OOmLYL/8twwo9l0W4ljWwYwZflOUWmH7pdnQ\u002BZXoSL0="},{"Name":"label","Value":"_content/MesureDisciplinaire/Sanctions/TE2000-ep-25-5-2025.pdf"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"8026232"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022OOmLYL/8twwo9l0W4ljWwYwZflOUWmH7pdnQ\u002BZXoSL0=\u0022"},{"Name":"Last-Modified","Value":"Wed, 25 Jun 2025 17:58:03 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Sanctions/TE2000-ep-25-5-2025.pdf">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Sanctions\TE2000-ep-25-5-2025.pdf'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-OOmLYL/8twwo9l0W4ljWwYwZflOUWmH7pdnQ\u002BZXoSL0="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"8026232"},{"Name":"Content-Type","Value":"application/pdf"},{"Name":"ETag","Value":"\u0022OOmLYL/8twwo9l0W4ljWwYwZflOUWmH7pdnQ\u002BZXoSL0=\u0022"},{"Name":"Last-Modified","Value":"Wed, 25 Jun 2025 17:58:03 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/MesureDisciplinaire/Sanctions/TE322940-avertissement-4-8-2024.785d2q8ly2.pdf">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\Sanctions\TE322940-avertissement-4-8-2024.pdf'))</AssetFile>

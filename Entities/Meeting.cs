@@ -18,5 +18,10 @@ namespace MesureDisciplinaire.Entities
         public virtual Decision? Decision { get; set; }
         public DateTime Meeting_Date { get; set; }
         public string? Attachment { get; set; }
+
+        public override string ToString()
+        {
+            return $"Id: {Id}, SanctionId: {SanctionId}, DecisionId: {DecisionId}, Meeting_Date: {Meeting_Date}, Attachment: {Attachment}";
+        }
     }
 }

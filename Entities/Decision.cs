@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MesureDisciplinaire.Entities
 {
+
     public class Decision
     {
         [Key]
@@ -10,14 +11,20 @@ namespace MesureDisciplinaire.Entities
         public int Id { get; set; }
 
         public int SanctionId { get; set; }
+
         [ForeignKey("SanctionId")]
         public virtual SanctionRequest? Sanction { get; set; }
 
-        public string EmployeeNewStatus { get; set; }
+        public string EmployeeNewStatus { get; set; } = string.Empty;
+
         public DateTime Decision_Date { get; set; }
-        public string ? Attachment { get; set; }
 
+        public string? Attachment { get; set; }
+
+        public int? MeetingId { get; set; }
+
+        [ForeignKey("MeetingId")]
         public virtual Meeting? Meeting { get; set; }
-
     }
+
 }

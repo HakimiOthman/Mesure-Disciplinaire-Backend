@@ -18,15 +18,17 @@ namespace MesureDisciplinaire.Controllers
     [ApiController]
     public class SanctionRequestsController : ControllerBase
     {
+        private readonly DataDbContext _dataDbContext;
         private readonly ISanctionRequestService _sanctionRequestService;
         private readonly IWebHostEnvironment _env;
         private readonly INotificationService _notificationService;
 
-        public SanctionRequestsController( ISanctionRequestService sanctionRequestService, IWebHostEnvironment env, INotificationService notificationService)
+        public SanctionRequestsController( ISanctionRequestService sanctionRequestService, IWebHostEnvironment env, INotificationService notificationService, DataDbContext _dataDbContext)
         {
             _sanctionRequestService = sanctionRequestService;
             _env = env;
             _notificationService = notificationService;
+            this._dataDbContext = _dataDbContext;
         }
 
 
@@ -77,43 +79,43 @@ namespace MesureDisciplinaire.Controllers
         }
 
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateSanctionRequest(int id, [FromForm] SanctionRequestModel model, [FromForm] List<IFormFile>? files)
-        {
-            try
-            {
-                Console.WriteLine($"Received model: {model}");
-                // Upload files if any
-                string? attachments = null;
+        //[HttpPut("{id}")]
+        //public async Task<IActionResult> UpdateSanctionRequest(int id, [FromForm] SanctionRequestModel model, [FromForm] List<IFormFile>? files)
+        //{
+        //    try
+        //    {
+        //        Console.WriteLine($"Received model: {model}");
+        //        // Upload files if any
+        //        string? attachments = null;
 
-                if (files != null && files.Count > 0)
-                {
-                    var filePaths = new List<string>();
-                    foreach (var file in files)
-                    {
-                        if (file != null)
-                        {
-                            var savedPath = await loadFile(file);
-                            filePaths.Add(savedPath);
-                        }
-                    }
+        //        if (files != null && files.Count > 0)
+        //        {
+        //            var filePaths = new List<string>();
+        //            foreach (var file in files)
+        //            {
+        //                if (file != null)
+        //                {
+        //                    var savedPath = await loadFile(file);
+        //                    filePaths.Add(savedPath);
+        //                }
+        //            }
 
-                    attachments = string.Join("||", filePaths);
-                }
+        //            attachments = string.Join("||", filePaths);
+        //        }
 
-                var result = await _sanctionRequestService.UpdateSanctionRequest(id, model, attachments);
-                if (!result)
-                {
-                    return NotFound("Sanction request not found.");
-                }
+        //        var result = await _sanctionRequestService.UpdateSanctionRequest(id, model, attachments);
+        //        if (!result)
+        //        {
+        //            return NotFound("Sanction request not found.");
+        //        }
 
-                return Ok(new { message = "Sanction request updated successfully." });
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, $"Internal server error: {ex.Message}");
-            }
-        }
+        //        return Ok(new { message = "Sanction request updated successfully." });
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return StatusCode(500, $"Internal server error: {ex.Message}");
+        //    }
+        //}
 
 
         //[HttpPost]
@@ -187,6 +189,195 @@ namespace MesureDisciplinaire.Controllers
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateSanctionRequest(int id, [FromForm] UpdateSanctionRequest model)
+        {
+            if (model == null)
+            {
+                return BadRequest("Invalid model data.");
+            }
+            Console.WriteLine($"Sanction update request for ID: {id}");
+            Console.WriteLine(model.ToString());
+
+            try
+            {
+                var existingRequest = await _sanctionRequestService.GetSanctionRequest(id);
+
+                if (existingRequest == null)
+                {
+                    return NotFound($"SanctionRequest with ID {id} not found.");
+                }
+                else
+                {
+                    Console.WriteLine($"Existing request found: {existingRequest}");
+                }
+
+
+                // Proceed with updates safely
+                existingRequest.Description = model.Description ?? existingRequest.Description;
+                existingRequest.Type = model.Type ?? existingRequest.Type;
+                existingRequest.Request_Date = model.Request_Date;
+                existingRequest.ValidationLevel = model.ValidationLevel ?? existingRequest.ValidationLevel;
+                existingRequest.validate = model.validate ?? existingRequest.validate;
+                existingRequest.IsCancelled = model.IsCancelled ?? existingRequest.IsCancelled;
+
+                if (model.FaultId.HasValue)
+                    existingRequest.FaultId = model.FaultId.Value;
+
+                existingRequest.EmployeeId = model.EmployeeId ?? existingRequest.EmployeeId;
+                existingRequest.RequesterId = model.RequesterId ?? existingRequest.RequesterId;
+                existingRequest.LastValidatorId = model.LastValidatorId ?? existingRequest.LastValidatorId;
+
+                if (model.File != null && model.File.Length > 0)
+                {
+                    var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "uploads");
+                    if (!Directory.Exists(uploadsFolder))
+                    {
+                        Directory.CreateDirectory(uploadsFolder);
+                    }
+
+                    var uniqueFileName = Guid.NewGuid().ToString() + "_" + model.File.FileName;
+                    var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await model.File.CopyToAsync(stream);
+                    }
+
+                    existingRequest.Attachments = uniqueFileName;
+                }
+                else if (!string.IsNullOrEmpty(model.Attachments))
+                {
+                    existingRequest.Attachments = model.Attachments;
+                }
+                await _dataDbContext.SaveChangesAsync();
+
+                return Ok(new
+                {
+                    message = "Sanction updated successfully",
+                    data = existingRequest
+                });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Exception during update: {ex}");
+                return StatusCode(500, new
+                {
+                    message = "Internal server error",
+                    error = ex.Message
+                });
+            }
+        }
+
+
+        [HttpPut("{id}/refuse")]
+        public async Task<IActionResult> RefuseSanction(int id, [FromBody] Dtos.SanctionStatusUpdateDto dto)
+        {
+            var sanction = await _dataDbContext.SanctionRequests.FindAsync(id);
+            if (sanction == null)
+                return NotFound(new { message = "Sanction not found" });
+
+            sanction.validate = dto.Validate;
+            sanction.IsCancelled = dto.IsCancelled;
+
+            await _dataDbContext.SaveChangesAsync();
+
+            return Ok(new
+            {
+                success = true,
+                message = "Sanction refused successfully",
+                sanctionId = id,
+                validate = dto.Validate,
+                isCancelled = dto.IsCancelled
+            });
+        }
+        [HttpPut("{id}/validate")]
+        public async Task<IActionResult> ValidateSanction(int id, [FromBody] Dtos.SanctionValidationDto dto)
+        {
+            var sanction = await _dataDbContext.SanctionRequests.FindAsync(id);
+            if (sanction == null)
+                return NotFound(new { message = "Sanction not found" });
+
+            sanction.validate = dto.Validate;
+            sanction.IsCancelled = dto.IsCancelled;
+
+            await _dataDbContext.SaveChangesAsync();
+
+            // Optional: Send email
+            if (dto.Send)
+            {
+                // EmailService.SendSanctionValidatedEmail(sanction);
+                Console.WriteLine($"Email triggered for sanction {id}");
+            }
+
+            return Ok(new
+            {
+                success = true,
+                message = "Sanction validated successfully",
+                sanctionId = id,
+                validate = dto.Validate,
+                isCancelled = dto.IsCancelled,
+                emailSent = dto.Send
+            });
+        }
+        [HttpPut("{id}/validate-ep")]
+        public async Task<IActionResult> ValidateEpSanction(int id, [FromBody] Dtos.EpSanctionDto dto)
+        {
+            using var transaction = await _dataDbContext.Database.BeginTransactionAsync();
+            try
+            {
+                var sanction = await _dataDbContext.SanctionRequests.FindAsync(id);
+                if (sanction == null)
+                    return NotFound(new { message = "Sanction not found" });
+
+                sanction.validate = dto.Validate;
+                sanction.IsCancelled = dto.IsCancelled;
+
+                await _dataDbContext.SaveChangesAsync();
+
+                // Create meeting
+                var meeting = new Meeting
+                {
+                    SanctionId = id,
+                    Meeting_Date = dto.MeetingDate,
+                };
+
+                _dataDbContext.Meetings.Add(meeting);
+                await _dataDbContext.SaveChangesAsync();
+
+                await transaction.CommitAsync();
+
+                // Optional: Send email
+                if (dto.Send)
+                {
+                    // EmailService.SendEpSanctionEmail(sanction, meeting);
+                    Console.WriteLine($"Email sent for EP sanction {id}, meeting {meeting.Id}");
+                }
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "EP sanction validated and meeting created",
+                    sanctionId = id,
+                    meetingId = meeting.Id,
+                    validate = dto.Validate,
+                    isCancelled = dto.IsCancelled,
+                    meetingDate = dto.MeetingDate,
+                    emailSent = dto.Send
+                });
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
+                return StatusCode(500, new
+                {
+                    message = "Internal server error",
+                    error = ex.Message
+                });
+            }
+        }
+
+
 
 
         private async Task<string> loadFile(IFormFile file)
@@ -310,6 +501,7 @@ namespace MesureDisciplinaire.Controllers
         [HttpPost("/postDecision")] 
         public async Task<ActionResult<Decision>> PostDecsion( [FromForm] Decision decision, [FromForm] IFormFile? file , [FromForm] bool send)
         {
+            Console.WriteLine("Decision : ", decision.ToString());
             if (decision == null)
             {
                 return BadRequest("Invalid data.");
@@ -329,15 +521,16 @@ namespace MesureDisciplinaire.Controllers
 
                 decision.Attachment = attachment;
                 email = await _sanctionRequestService.CloseRequest(decision.SanctionId , true ); 
-                await _sanctionRequestService.AddDecision(decision);
+                var dec = await _sanctionRequestService.AddDecision(decision);
                 if(send)
-                    await _notificationService.SendDecisionNotification(email, decision.EmployeeNewStatus, attachment); 
+                    await _notificationService.SendDecisionNotification(email, decision.EmployeeNewStatus, attachment);
+                return Ok(dec);
+
             }
             catch (DbUpdateException)
             {
                 return Conflict("Id already exists");
             }
-            return Ok(new { Message = "Meeting Added successfully" });
 
         }
 
@@ -368,40 +561,120 @@ namespace MesureDisciplinaire.Controllers
 
 
         /* Handle Meeting  */
-
         [HttpPost("/postMeeting")]
-        public async Task<ActionResult<Decision>> postMeeting([FromForm] Meeting meeting, [FromForm] IFormFile? file, [FromForm] bool send)
+        public async Task<ActionResult<Meeting>> postMeeting([FromForm] Meeting meeting, [FromForm] IFormFile? file, [FromForm] bool send)
         {
+            // Log l'ID de sanction reçu pour le débogage
+            Console.WriteLine($"postMeeting: SanctionId reçu: {meeting.SanctionId}");
+            Console.WriteLine($"postMeeting: Meeting_Date reçu: {meeting.Meeting_Date}");
+            Console.WriteLine($"postMeeting: Send parameter: {send}");
+
             if (meeting == null)
             {
+                Console.WriteLine("postMeeting: Erreur - L'objet Meeting est null.");
                 return BadRequest("Invalid data.");
+            }
+
+            if (meeting.SanctionId <= 0)
+            {
+                Console.WriteLine($"postMeeting: Erreur - SanctionId invalide: {meeting.SanctionId}");
+                return BadRequest("SanctionId invalide.");
             }
 
             try
             {
-                string attachment = "";
-                string email = "";
+                string? attachmentPath = null;
+                string email = string.Empty;
+
                 if (file != null)
                 {
-                    attachment += await loadMeetingFile(file);
-                    attachment = "wwwroot/" + attachment;
+                    Console.WriteLine($"postMeeting: Fichier reçu - Nom: {file.FileName}, Taille: {file.Length} bytes");
+                    attachmentPath = await loadMeetingFile(file);
+                    attachmentPath = "wwwroot/" + attachmentPath;
+                    Console.WriteLine($"postMeeting: Fichier sauvegardé: {attachmentPath}");
                 }
                 else
-                    attachment = null;
+                {
+                    Console.WriteLine("postMeeting: Aucun fichier attaché.");
+                }
 
-                meeting.Attachment = attachment;
-                email = await _sanctionRequestService.GetEmailForMeeting(meeting.SanctionId); 
-                await _sanctionRequestService.AddMeeting(meeting);
-                if (send)
-                    await _notificationService.SendDecisionNotification(email, "Entretien préalable", attachment);
+                meeting.Attachment = attachmentPath;
+
+                // Récupérer l'email pour la notification
+                try
+                {
+                    email = await _sanctionRequestService.GetEmailForMeeting(meeting.SanctionId);
+                    Console.WriteLine($"postMeeting: Email pour notification: {email}");
+                }
+                catch (Exception emailEx)
+                {
+                    Console.Error.WriteLine($"postMeeting: Erreur lors de la récupération de l'email: {emailEx.Message}");
+                    // Continuer même si l'email n'est pas trouvé
+                }
+
+                // Tenter de récupérer le DecisionId
+                var decisionId = await _dataDbContext.Decisions
+                                        .Where(d => d.SanctionId == meeting.SanctionId)
+                                        .Select(d => d.Id)
+                                        .FirstOrDefaultAsync();
+
+                Console.WriteLine($"postMeeting: DecisionId récupéré pour SanctionId {meeting.SanctionId}: {decisionId}");
+                meeting.DecisionId = decisionId == 0 ? null : decisionId; // Assigner null si pas trouvé
+
+                Console.WriteLine($"postMeeting: Objet Meeting avant ajout: {meeting.ToString()}");
+
+                // Ajouter la réunion via le service
+                var addedMeeting = await _sanctionRequestService.AddMeeting(meeting);
+                Console.WriteLine($"postMeeting: Réunion ajoutée avec succès. ID généré: {addedMeeting.Id}");
+
+                // Envoyer la notification si 'send' est vrai
+                if (send && !string.IsNullOrEmpty(email))
+                {
+                    try
+                    {
+                        await _notificationService.SendDecisionNotification(email, "Entretien préalable", attachmentPath);
+                        Console.WriteLine("postMeeting: Notification envoyée avec succès.");
+                    }
+                    catch (Exception notifEx)
+                    {
+                        Console.Error.WriteLine($"postMeeting: Erreur lors de l'envoi de la notification: {notifEx.Message}");
+                        // Ne pas faire échouer la requête si la notification échoue
+                    }
+                }
+                else if (send)
+                {
+                    Console.WriteLine("postMeeting: Notification demandée mais email non disponible.");
+                }
+
+                return Ok(new
+                {
+                    Message = "Meeting Added successfully",
+                    MeetingId = addedMeeting.Id,
+                    MeetingDate = addedMeeting.Meeting_Date,
+                    Success = true
+                });
             }
-            catch (DbUpdateException)
+            catch (DbUpdateException ex)
             {
-                return Conflict("Id already exists");
+                Console.Error.WriteLine($"postMeeting: Erreur DbUpdateException: {ex.Message}");
+                Console.Error.WriteLine($"postMeeting: StackTrace: {ex.StackTrace}");
+                if (ex.InnerException != null)
+                {
+                    Console.Error.WriteLine($"postMeeting: InnerException: {ex.InnerException.Message}");
+                }
+                return Conflict("Erreur lors de la mise à jour de la base de données. Vérifiez les contraintes ou les doublons.");
             }
-            return Ok(new { Message = "Meeting Added successfully" });
-
-        }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"postMeeting: Erreur inattendue: {ex.Message}");
+                Console.Error.WriteLine($"postMeeting: StackTrace: {ex.StackTrace}");
+                if (ex.InnerException != null)
+                {
+                    Console.Error.WriteLine($"postMeeting: InnerException: {ex.InnerException.Message}");
+                }
+                return StatusCode(500, "Une erreur interne du serveur est survenue.");
+            }
+        }   
         private async Task<string> loadMeetingFile(IFormFile file)
         {
             var uploadsFolderPath = Path.Combine(_env.WebRootPath, "Meetings");
