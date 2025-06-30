@@ -10,6 +10,7 @@
         public string Role { get; set; }
         public string EmployeeId { get; set; }  
         public DateTime ExpiresOn { get; set; }
+        public string? Business_Unit { get; set; }  
 
     }
 }

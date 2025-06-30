@@ -1,5 +1,6 @@
 ﻿using MesureDisciplinaire.Entities;
 using MesureDisciplinaire.Models;
+using static MesureDisciplinaire.Controllers.SanctionRequestsController;
 
 namespace MesureDisciplinaire.Interfaces
 {
@@ -19,6 +20,7 @@ namespace MesureDisciplinaire.Interfaces
         public Task<IEnumerable<Fault>> GetFaults();
 
         public Task SetLevel(SanctionRequestModel sanctionRequestModel);
+
 
         public Task<IEnumerable<RequestStatuses>> GetRequestStatuses(int id);
 

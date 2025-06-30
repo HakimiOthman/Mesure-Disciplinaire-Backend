@@ -23,23 +23,29 @@ namespace MesureDisciplinaire.Services
         public async Task<double> GetAverageDecisionTime()
         {
             var requestsWithDecision = await _dbContext.SanctionRequests
-                .Include( sr => sr.Decision)
-                .Where(sr => sr.Decision != null) 
+                .Include(sr => sr.Decision)
+                .Where(sr => sr.Decision != null)
                 .ToListAsync();
 
             if (requestsWithDecision.Count == 0)
             {
-                return 0; 
+                return 0;
             }
 
             var decisionTimes = requestsWithDecision
-                .Select(sr => (sr.Decision.Decision_Date - sr.Request_Date).TotalDays)
+                .Select(sr =>
+                {
+                    if (sr.Decision.Decision_Date.HasValue)
+                    {
+                        return (sr.Decision.Decision_Date.Value - sr.Request_Date).TotalDays;
+                    }
+                    return 0; // Default value if Decision_Date is null
+                })
                 .ToList();
 
             double averageDecisionTime = decisionTimes.Average();
 
             return averageDecisionTime;
-
         }
         public async Task<object> GetDailyRequestsPerPeriode( DateTime date1 , DateTime date2)
         {

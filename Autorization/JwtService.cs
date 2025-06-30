@@ -22,15 +22,17 @@ namespace MesureDisciplinaire.Autorization
             {
                 user.photo = "";
             }
-
+            Console.WriteLine($"Employeeee Business Unit  ==== {user.Employee.Business_Unit}");
             var claims = new List<Claim>
     {
         new Claim(ClaimTypes.Name, user.First_Name + " " + user.Last_Name),
         new Claim("photo", user.photo),
         new Claim(ClaimTypes.Role, user.Role),
         new Claim(ClaimTypes.NameIdentifier, user.Id),
-    new Claim("employee_id", user.EmployeeId ?? "") // Custom claim for employee ID
-    };
+        new Claim("employee_id", user.EmployeeId ?? ""),// Custom claim for employee ID
+        new Claim("Business_Unit", user.Employee.Business_Unit ?? ""),
+       
+        };
 
             var symmerticSecurityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key));
             var signingCredentials = new SigningCredentials(symmerticSecurityKey, SecurityAlgorithms.HmacSha256);

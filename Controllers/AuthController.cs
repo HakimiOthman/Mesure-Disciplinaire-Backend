@@ -1,4 +1,6 @@
-﻿using MesureDisciplinaire.Interfaces;
+﻿using MesureDisciplinaire.Entities;
+using MesureDisciplinaire.Helpers;
+using MesureDisciplinaire.Interfaces;
 using MesureDisciplinaire.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -39,11 +41,9 @@ namespace MesureDisciplinaire.Controllers
             _notificationService.sendNotificationToAdmin();
             return Ok(result);
         }
-
         [HttpPost("login")]
-        public async Task<IActionResult> login([FromBody] LoginModel model)
+        public async Task<ActionResult<AuthResponse>> Login([FromBody] LoginModel model)
         {
-
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
@@ -52,9 +52,8 @@ namespace MesureDisciplinaire.Controllers
             if (!result.IsAuthenticated)
                 return BadRequest(result.Message);
 
-            
-
             return Ok(result);
         }
+
     }
 }

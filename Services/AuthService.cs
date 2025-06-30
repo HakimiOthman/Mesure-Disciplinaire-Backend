@@ -5,6 +5,7 @@ using MesureDisciplinaire.Entities;
 using MesureDisciplinaire.Helpers;
 using MesureDisciplinaire.Interfaces;
 using MesureDisciplinaire.Models;
+using Microsoft.EntityFrameworkCore;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Cryptography;
 
@@ -135,11 +136,16 @@ namespace MesureDisciplinaire.Services
         public async Task<AuthResponse> login(LoginModel model)
         {
             var authResponse = new AuthResponse();
-            var user = new User(); 
+            var user = new User();
             if (!string.IsNullOrEmpty(model.Id))
-                user = _dataDbContext.Users.FirstOrDefault(x => x.EmployeeId == model.Id); 
+                user = _dataDbContext.Users
+                    .Include(r => r.Employee)
+                    .FirstOrDefault(x => x.EmployeeId == model.Id);
+
             else
-                user = _dataDbContext.Users.FirstOrDefault(x => x.Email == model.Email);
+                user = _dataDbContext.Users
+                    .Include(r => r.Employee)
+                    .FirstOrDefault(x => x.Email == model.Email);
 
             if (user is null || !verifyPassword(user.Password.ToString(), model.Password.ToString()))
             {
@@ -151,6 +157,8 @@ namespace MesureDisciplinaire.Services
                 authResponse.Message = "Votre compte n'est pas encore verifiée";
                 return authResponse; 
             }
+            Console.WriteLine($"Userr Loooogin  ID ==== {user.Employee.Id}");
+            Console.WriteLine($"Userr Loooogin BU ==== {user.Employee.Business_Unit}");
             var token = await _jwtService.createJwtToken(user);
 
 
@@ -158,6 +166,7 @@ namespace MesureDisciplinaire.Services
             authResponse.Token = new JwtSecurityTokenHandler().WriteToken(token);
             authResponse.IsAuthenticated = true;
             authResponse.ExpiresOn = token.ValidTo;
+            authResponse.Business_Unit = user.Employee.Business_Unit ?? string.Empty;
             authResponse.Role = user.Role;
             authResponse.Username = user.First_Name + " " + user.Last_Name;
             authResponse.EmployeeId = user.EmployeeId ?? string.Empty; // Ensure EmployeeId is not null

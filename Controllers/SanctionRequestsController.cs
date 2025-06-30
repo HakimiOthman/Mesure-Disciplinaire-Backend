@@ -189,6 +189,7 @@ namespace MesureDisciplinaire.Controllers
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
+
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateSanctionRequest(int id, [FromForm] UpdateSanctionRequest model)
         {
