@@ -69,6 +69,7 @@ namespace MesureDisciplinaire.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<SanctionRequest>> GetSanctionRequest(int id)
         {
+            Console.WriteLine($"GetSanctionRequest called with ID: {id}");
             SanctionRequest sanctionRequest = await _sanctionRequestService.GetSanctionRequest(id);
             if (sanctionRequest == null)
             {
@@ -76,6 +77,20 @@ namespace MesureDisciplinaire.Controllers
             }
 
             return Ok(sanctionRequest);
+        }
+        [HttpGet("employee/{employeeId}")]
+        public async Task<ActionResult<List<SanctionRequest>>> GetSanctionsByEmployeeId(string employeeId)
+        {
+            Console.WriteLine($"GetSanctionsByEmployeeId called with Employee ID: {employeeId}");
+            if (string.IsNullOrEmpty(employeeId))
+                return BadRequest("Employee ID is required");
+
+            var sanctions = await _sanctionRequestService.GetSanctionsByEmployeeIdAsync(employeeId);
+
+            if (sanctions == null || sanctions.Count == 0)
+                return NotFound("No sanctions found for this employee.");
+
+            return Ok(sanctions);
         }
 
 
@@ -499,41 +514,42 @@ namespace MesureDisciplinaire.Controllers
             return Ok(_notificationService.SendDecisionNotification(email, decision, filePath));
         }
 
-        [HttpPost("/postDecision")] 
-        public async Task<ActionResult<Decision>> PostDecsion( [FromForm] Decision decision, [FromForm] IFormFile? file , [FromForm] bool send)
+        [HttpPost("add-decision")]
+        public async Task<ActionResult<Decision>> PostDecision([FromBody] Decision decision)
         {
-            Console.WriteLine("Decision : ", decision.ToString());
-            if (decision == null)
-            {
-                return BadRequest("Invalid data.");
-            }
+            Console.WriteLine("Decision received: " + decision.ToString());
+
+            if (decision == null || string.IsNullOrEmpty(decision.EmployeeNewStatus))
+                return BadRequest("Missing required fields.");
 
             try
             {
-                string attachment = "";
-                string email = ""; 
-                if (file != null )
-                {
-                    attachment +=   await loadSanctionFile(file) ;
-                    attachment = "wwwroot/" + attachment; 
-                }
-                else
-                    attachment = null;
+                var email = await _sanctionRequestService.CloseRequest(decision.SanctionId, true);
+                var savedDecision = await _sanctionRequestService.AddDecision(decision);
 
-                decision.Attachment = attachment;
-                email = await _sanctionRequestService.CloseRequest(decision.SanctionId , true ); 
-                var dec = await _sanctionRequestService.AddDecision(decision);
-                if(send)
-                    await _notificationService.SendDecisionNotification(email, decision.EmployeeNewStatus, attachment);
-                return Ok(dec);
-
+                return Ok(savedDecision);
             }
             catch (DbUpdateException)
             {
-                return Conflict("Id already exists");
+                return Conflict("ID already exists.");
             }
-
         }
+        [HttpPut("updateMeeting/{meetingId}/decision/{decisionId}")]
+        public async Task<IActionResult> UpdateMeetingDecision(int meetingId, int decisionId)
+        {
+            var meeting = await _dataDbContext.Meetings.FindAsync(meetingId);
+            if (meeting == null)
+                return NotFound("Meeting not found");
+            else
+                Console.WriteLine("Meeting found: " + meeting.ToString());
+
+            meeting.DecisionId = decisionId;
+            await _dataDbContext.SaveChangesAsync();
+
+            return Ok(meeting);
+        }
+
+
 
         [HttpPut("/refuseRequest")]
         public async Task<ActionResult<RequestStatuses>> RefuseRequest( int id )

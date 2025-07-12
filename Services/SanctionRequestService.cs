@@ -54,6 +54,13 @@ namespace MesureDisciplinaire.Services
                     .Include(s => s.Fault)
                     .FirstOrDefaultAsync(s => s.Id == id);
         }
+        public async Task<List<SanctionRequest>> GetSanctionsByEmployeeIdAsync(string employeeId)
+        {
+            Console.WriteLine("=============> employeeId  = " + employeeId);
+            return await _context.SanctionRequests
+                .Where(sr => sr.EmployeeId == employeeId)
+                .ToListAsync();
+        }
 
         //public async Task UpdateSanctionRequest(int id, SanctionRequest sanctionRequest)
         //{

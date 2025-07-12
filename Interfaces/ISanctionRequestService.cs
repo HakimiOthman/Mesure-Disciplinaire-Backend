@@ -20,6 +20,7 @@ namespace MesureDisciplinaire.Interfaces
         public Task<IEnumerable<Fault>> GetFaults();
 
         public Task SetLevel(SanctionRequestModel sanctionRequestModel);
+        Task<List<SanctionRequest>> GetSanctionsByEmployeeIdAsync(string employeeId);
 
 
         public Task<IEnumerable<RequestStatuses>> GetRequestStatuses(int id);
